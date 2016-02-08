@@ -22,7 +22,7 @@ NOTE: When following the steps below please use a standard permission user unles
     For RHEL 6.6 
 
 	```
-      yum -y install git gcc make wget tar       
+      yum install -y git gcc make wget tar       
     ```
     
 	For SLES 11
@@ -130,10 +130,11 @@ If you'd like to test the Chef client you've just built and installed, just foll
   ```   
 
   * If below test cases failed,  
-    *  Failure 2: _knife list When the Chef server is in Enterprise mode and is empty knife list -R / returns everything_
-    * Failure 3:  _knife list When the Chef server is in Enterprise mode knife list -R / returns everything_
+    * Failure 2: _knife list When the Chef server is in Enterprise mode and is empty knife list -R / returns everything_
+    * Failure 3: _knife list When the Chef server is in Enterprise mode knife list -R / returns everything_
 
-      add following lines in ```it 'knife list -R / returns everything' do``` method of ``` when_the_chef_server "is in Enterprise mode", :osc_compat => false, :single_org => false do``` section in ```spec/integration/knife/list_spec.rb```
+    Modify ```spec/integration/knife/list_spec.rb ``` as follows:
+    Add ```policy_groups.json``` in ```/acls/containers:``` and in ```/containers:``` tags in ```it 'knife list -R / returns everything' do``` method of ``` when_the_chef_server "is in Enterprise mode", :osc_compat => false, :single_org => false do``` section. It should look like following :
 
     ```
       /acls/containers:
