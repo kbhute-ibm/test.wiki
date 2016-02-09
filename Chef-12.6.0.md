@@ -3,8 +3,8 @@
 The Chef Client 12.6.0 code can be built for a Linux on z System running RHEL 7.1/6.6 or SLES 12/11 by following these instructions (Chef is available at https://www.chef.io/ and the github repository for the client can be found at https://github.com/chef/chef):
 
 **General Notes:**	 
-_i) When following the steps below please use a standard permission user unless otherwise specified._
-_ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+_i) When following the steps below please use a standard permission user unless otherwise specified._  
+_ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
 
@@ -47,14 +47,14 @@ NOTE: When following the steps below please use a standard permission user unles
 3. Move to the location you wish to store the Chef source in
 
 	```
-      cd /<chef_source_root>/
+      cd /<source_root>/
     ```
 
 4. Clone the github Chef client repository checkout the correct version
 
 	```
       git clone https://github.com/chef/chef.git
-	  cd chef
+	  cd /<source_root>/chef
 	  git checkout 12.6.0
     ```
 
@@ -63,7 +63,14 @@ NOTE: When following the steps below please use a standard permission user unles
 	```
       export GEM_HOME=/home/<USER>/.gem/ruby
 	  export PATH=/home/<USER>/.gem/ruby/bin:$PATH
+    ``` 
+
+    For SLES 12
+ 
+	```
+      export PATH=$PATH:/<source_root>/chef/bin
     ```
+        
 	Where <USER> is the standard user you are installing under.
 Note: Run gem env to verify the state of the environment, if later on you have issues installing / running ruby gems please ensure the environment is set correctly.
 
@@ -107,7 +114,7 @@ If you'd like to test the Chef client you've just built and installed, just foll
 1. Run the test suite
    	
    ```
-      cd /<chef_source_root>/chef/
+      cd /<source_root>/chef/
 	  bundle exec rake spec
    ```  
 	 To run a Single Test File
