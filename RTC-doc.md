@@ -30,9 +30,7 @@
      - This task should ideally be owned by Amod or Shahid.
      - Make sure that before assigning this task to any of them, your all above jobs are marked as completed.
 
-Once all 6 sub tasks are completed, you can mark the main sub task as completed. Following is the screenshot for example:
-
-![abc](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/abc.png)
+Once all 6 sub tasks are completed, you can mark the main sub task as completed. Please refer a screenshot [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/abc.png).
 
 
 
