@@ -34,7 +34,7 @@
   2. **Update recipe**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
-     - Recipe should be uploaded on SVN.
+     - Recipe should be uploaded on SVN. FORMAT??
   3. **Update Jenkins jobs**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
@@ -62,6 +62,8 @@
 
 
 Once all 6 sub tasks are completed, you can mark the main sub task as completed.
+
+Modifications are to be continued.......
 
 
 
