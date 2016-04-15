@@ -1,30 +1,31 @@
 # Indexes
-* Currency work process
-* RTC ticket creation for Currency work
+* **Currency work process**
+* **RTC ticket format for Currency work**
 
 # Currency work process
-  * Currency work is the task where you need to build and verify a package on Linux on z System. The recipe is present on [IBM community](https://www.ibm.com/developerworks/community/forums/html/topic?id=5dee144a-7c64-4bfe-884f-751d6308dbdf) for older version. You need to refer it for the given latest stable version.  
-  * Below are good practices while working under Currency Work:  
-    - Whenever you get a particular package to build from source, check Jenkins Status sheet [here](http://kportal.persistent.co.in/sites/IBMC/OEPower/Project%20Specific%20Documents/SystemZ_tracking/Jenkins%20Jobs%20Status.xls).
-    - Refer **Latest Stable Version** column of 'Community Packages' tab to know the latest stable version of the package. Also refer **Latest stable version – Reference links** column. The link will take you to the official website of that package. Check latest stable version before starting with it.
-    - Many packages are already provided by default repositories of that distribution. For ex, MySQL-5.6 we have built from source for RHEL and SLES distributions, however it is already present on Ubuntu default repositories. If you get the package with latest version, then convey this to team and stop working on that.
-    - If the package is not provided in default repositories, refer its recipe from [IBM community](https://www.ibm.com/developerworks/community/forums/html/topic?id=5dee144a-7c64-4bfe-884f-751d6308dbdf) page.
-    - If extra changes are required for building latest version, add them in the recipe and commit it on SVN.
-    - This recipe will later replace IBM community recipe.
-    - Also add/update jenkins jobs and dockerfiles for the package which should point to latest version now.
-    - Send the recipe for review to someone.
+  * Currency work is the task where you need to build and verify a package on Linux on z System for its **Latest stable version**.
+  * Here we design recipes which support various distributions like RHEL 6.6, RHEL 7.1, SLES 11, SLES 12 and Ubuntu(shortly being a part of currency work) on Linux on z Systems. The existing recipes are kept on [IBM community](https://www.ibm.com/developerworks/community/forums/html/topic?id=5dee144a-7c64-4bfe-884f-751d6308dbdf). We usually work to make this table updated with the latest versions of packages. 
+  * To know the latest version of package assigned to you, refer **Latest Stable Version** column of 'Community Packages' tab of [Jenkins Status sheet](http://kportal.persistent.co.in/sites/IBMC/OEPower/Project%20Specific%20Documents/SystemZ_tracking/Jenkins%20Jobs%20Status.xls). Also good to refer **Latest stable version – Reference links** column. The link will take you to the official website of that package. Check latest stable version again before starting work on it.
+  * **IMP:** Many packages are already provided by default repositories of that distribution. For ex, MySQL-5.6 we have built from source for RHEL and SLES distributions, however it is already present on one of the Ubuntu default repositories. If you get the package with latest version, then convey this to team and no need to work on that. For RHEL, SLES and Ubuntu, you would get it using 'yum search <pkg_name>', 'zypper search <pkg_name>' and 'apt-get cache <pkg_name>' commands, resp.
+  * If the package is not provided in default repositories, you need to refer its respective recipe and modify it in such a way that it would point to latest stable version. Refer the recipe from [IBM community](https://www.ibm.com/developerworks/community/forums/html/topic?id=5dee144a-7c64-4bfe-884f-751d6308dbdf) page.
+  * If extra changes are required for building latest version, add them in the SVN recipe and commit it on SVN. On SVN, you would get recipe which are kept on IBM community page. Add required changes in it.
+  * Also you need to create 'changes.txt' file in the same folder. This file consists of diff of changes between IBM recipe and your recipe. For ex. If existing version of a package is 1.2.3 on IBM page and latest version is 2.3.4, then this file should have diff of 1.2.3 and 2.3.4.
+  * Your recipe will later replace IBM community recipe and table links will be updated accordingly.
+  * Also add/update jenkins jobs and dockerfiles for the package  accordingly on SVN.
+  * Send the recipe for review to someone.
 
-# RTC ticket creation
+# RTC ticket format - Rational Team Concert
 
-#### To create RTC task under **Currency work** user story, below are the steps:
-
+* RTC i.e. Rational Team Concert is a tool where you can plan and track your development project, perform change and configuration management, and manage your build processes. 
+* To explore Clm RTC web user interface, click [here](https://clm-app.persistent.co.in:9443/ccm/web/projects/LoZ_CM#action=com.ibm.team.dashboard.viewDashboard).
 * Go to Project Dashboards -> LOZ_CM -> Current Plans widget and click on \<current sprint>. You will get the list of work items (user stories, tasks, etc) per owner.
-* Go to Currency work user story (currently assigned to Koumudini Bhute)
-* Select 'Create child work item' from the drop down at left-> Task -> <package_name - version> 
-  For example, **cAdvisor - 0.20.2**
-  - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc.
-  - This task should ideally be owned by yourself.
-  -  Please refer a small snippet of ideal tickets structure [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/rtc_currency_work_snippet.png).
+* To create RTC task for currency work, follow below steps:
+  * Go to Currency work user story (currently assigned to Koumudini Bhute)
+  * Select 'Create child work item' from the drop down at left-> Task -> <package_name - version> 
+    For example, **cAdvisor - 0.20.2**
+    - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc.
+    - This task should ideally be owned by yourself.
+    -  Please refer a small snippet of ideal tickets structure [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/rtc_currency_work_snippet.png).
 
 * Once above task is created, add 6 sub tasks under this task following same procedure as above:
   1. **Analysis of changes required for latest stable version**
@@ -34,7 +35,7 @@
   2. **Update recipe**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
-     - Recipe should be uploaded on SVN. FORMAT??
+     - Recipe should be uploaded on SVN. Format of recipe name MUST be <pkg_name>_<version>_<applicable_distro_names_seperated_by_underscore>.md. ex. cAdvisor_0.20.2_rh7_sl12.md  
   3. **Update Jenkins jobs**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
@@ -44,11 +45,11 @@
      - This task should ideally be owned by yourself.
      - Dockerfiles should be written ONLY for RHEL7 and SLES12.
      - Dockerfiles should be updated on SVN with proper comments.
-  5. **Technical Review**
+  5. **Technical Review - \<pkg_name>_\<version>**
      - This task should ideally be owned by someone else.
      - Assign this task to someone if and only if above 4 tasks are completed.
      - If there is any issue in the recipe then reassign this back to the owner
-  6. **Formatting review**
+  6. **Formatting review - \<pkg_name>_\<version>**
      - This task should ideally be owned by Amod or Shahid.
      - Make sure that before assigning this task to any of them, your all above jobs are marked as completed.
      - **IMP:** This ticket MUST have following details in its Description field:
@@ -59,11 +60,9 @@
        -	Owner: \<Person who has created this recipe>
        -	Changes: \<Modifications from the current published recipe>
 
-
-
 Once all 6 sub tasks are completed, you can mark the main sub task as completed.
 
-Modifications are to be continued.......
+
 
 
 
