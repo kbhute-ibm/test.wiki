@@ -21,8 +21,8 @@
 * Go to Project Dashboards -> LOZ_CM -> Current Plans widget and click on \<current sprint>. You will get the list of work items (user stories, tasks, etc) per owner.
 * To create RTC task for currency work, follow below steps:
   * Go to Currency work user story (currently assigned to Koumudini Bhute)
-  * Select 'Create child work item' from the drop down at left-> Task -> <package_name - version> 
-    For example, **cAdvisor - 0.20.2**
+  * Select 'Create child work item' from the drop down at left-> Task -> \<package_name> - \<version>   
+    ex. **cAdvisor - 0.20.2**
     - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc.
     - This task should ideally be owned by yourself.
     -  Please refer a small snippet of ideal tickets structure [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/rtc_currency_work_snippet.png).
@@ -35,7 +35,7 @@
   2. **Update recipe**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
-     - Recipe should be uploaded on SVN. Format of recipe name MUST be <pkg_name>_<version>_<applicable_distro_names_seperated_by_underscore>.md. ex. cAdvisor_0.20.2_rh7_sl12.md  
+     - Recipe should be uploaded on SVN. Format of recipe name MUST be \<pkg_name>\_\<version>_\<applicable_distro_names_seperated_by_underscore>.md. ex. cAdvisor_0.20.2_rh7_sl12.md  
   3. **Update Jenkins jobs**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
