@@ -60,7 +60,7 @@
        -	Owner: \<Person who has created this recipe>
        -	Changes: \<Modifications from the current published recipe>
 
-Once all 6 sub tasks are completed, you can mark the main sub task as completed.
+Once all 6 sub tasks are completed, you main sub task is eligible to close. However this will need a discussion. Will be updating it soon.
 
 
 
