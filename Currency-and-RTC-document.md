@@ -72,7 +72,7 @@
   - It will be useful for the next person to take control over it.
   - For this, go to svn and **LoZ** -> **Recipes** -> \<package-name> folder. Create **Reports** folder and add a text file named as **\<package-name>-\<version>-report.txt** in it. 
   - Add details of that package like intermittent test case failures, any specific fix you did to run the failed tests, snippet of failure logs, build failures and its fixes, etc.
-  - For example, Elasticsearch. Consider that two versions i.e. 2.2.1 and 2.3.1 are published. Its folder structure should look like below:
+  - For example, Elasticsearch. Consider that two versions i.e. 2.2.1 and 2.3.1 are published. Its folder structure should look like below:  
   Your-SVN-folder ->
               Loz ->  
                 Recipes ->  
