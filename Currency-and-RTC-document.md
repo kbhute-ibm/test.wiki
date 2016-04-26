@@ -1,6 +1,7 @@
 # Indexes
 * **Currency work process**
 * **RTC ticket format for Currency work**
+* **Historical report format**
 
 # Currency work process
   * Currency work is the task where you need to build and verify a package on Linux on z System for its **Latest stable version**.
@@ -60,9 +61,26 @@
        -	Owner: \<Person who has created this recipe>
        -	Changes: \<Modifications from the current published recipe>
 
-Once all 6 sub tasks are completed, you main sub task is eligible to close. However this will need a discussion. Will be updating it soon.
+  7. **Historical report creation**
+      - This task should ideally be owned by Owner.
+      - Close this ticket only when you have created a report file on svn. File details will be present in **Historical report format** section.
 
+- Once all 7 sub tasks are completed, you main sub task is eligible to close. However this will need a discussion. Will be updating it soon.
 
+# Historical report format
+  - We usually create these reports to transfer our knowledge to the person who will work on it in future. He/she may continue on the moment from where you left the work. Also it will be helpful if he/she works on higher version of same package.
+  - It will be useful for the next person to take control over it.
+  - For this, go to svn and **LoZ ** -> **Recipes** -> \<package-name> folder. Create **Reports** folder and add a text file named as **\<package-name>-\<version>-report.txt** in it. 
+  - Add details of that package like intermittent test case failures, any specific fix you did to run the failed tests, snippet of failure logs, build failures and its fixes, etc.
+  - For example, Elasticsearch. Consider that two versions i.e. 2.2.1 and 2.3.1 are published. Its folder structure should look like below:
 
+    ~Loz -> 
+      Recipes -> 
+        Elasticsearch -> 
+          Reports -> 
+            Elasticsearch-2.2.1_report.txt 
+            Elasticsearch-2.3.1_report.txt
+  
+  - Click [here]() to get the standard template for writing reports. Copy this template in your file and fill the blanks.
 
 
