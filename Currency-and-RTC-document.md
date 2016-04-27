@@ -28,7 +28,7 @@
     - This task should ideally be owned by yourself.
     -  Please refer a small snippet of ideal tickets structure [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/rtc_currency_work_snippet.png).
 
-* Once above task is created, add 6 sub tasks under this task following same procedure as above:
+* Once above task is created, add 7 sub tasks under this task following same procedure as above:
   1. **Analysis of changes required for latest stable version**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
