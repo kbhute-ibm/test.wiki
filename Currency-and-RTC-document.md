@@ -77,6 +77,6 @@
   **Elasticsearch-2.2.1_report.txt**  
   **Elasticsearch-2.3.1_report.txt**
   
-  - Click [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/Historical Report Format.txt) to get the standard template for writing reports. Copy this template in your file and fill the blanks.
+  - Click [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/Historical Report Format.xlsx) to get the standard template for writing reports. Copy this template in your file and fill the blanks.
 
 
