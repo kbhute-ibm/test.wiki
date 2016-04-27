@@ -78,5 +78,5 @@
   **2.3.1** -> report.xlsx
   - Its recommended to save complete test cases logs in the same folder.  
   - Click [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/Historical Report Format.xlsx) to get the standard template for writing reports. Copy this template in your file and fill the blanks.
-
+  - Add Build time issues and fixes in **Build issues Report** tab and test failures in **Test case Failures Report** tab.
 
