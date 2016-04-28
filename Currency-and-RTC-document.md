@@ -78,9 +78,9 @@
   
   \<Your-SVN-folder> -> Loz -> Recipes -> Elasticsearch -> Reports ->  
     **2.2.1** ->  
-      report.xlsx all_test_logs.txt  
+      report.xlsx       all_test_logs.txt  
     **2.3.1** ->  
-      report.xlsx all_test_logs.txt   
+      report.xlsx       all_test_logs.txt   
 
 
 
