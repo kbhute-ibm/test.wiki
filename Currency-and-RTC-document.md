@@ -65,7 +65,7 @@
       - This task should ideally be owned by Owner.
       - Close this ticket only when you have created a report file on svn. File details will be present in **Historical report format** section.
 
-- Once all 7 sub tasks are completed, you main sub task is eligible to close. However this will need a discussion. Will be updating it soon.
+- Once all 7 sub tasks are completed, your main sub task is eligible to close. However this will need a discussion. Will be updating it soon.
 
 # Historical report format
   - We usually create these reports to transfer our knowledge to next person who is going to work on respective task. It will be helpful if he/she works on higher version of same package or on the same version.
