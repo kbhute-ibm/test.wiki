@@ -69,12 +69,12 @@
 
 # Historical report format
   - We usually create these reports to transfer our knowledge to next person who is going to work on respective task. It will be helpful if he/she works on higher version of same package or on the same version.
-  - For this, you need to go to svn inside **LoZ** -> **Recipes** -> **\<package-name>** folder. Create **Reports** folder inside it. Add one more add folder named as **\<version>** inside Reports folder. Create **report.xlsx** and **all_test_logs.txt** files inside inside \<version> folder.
+  - For this, you need to go to svn inside **LoZ** -> **Recipes** -> **\<package-name>** folder. Create **Reports** folder inside it. Add one more folder named as **\<version>** inside Reports folder. Create **report.xlsx** and **all_test_logs.txt** files inside \<version> folder.
   - Click [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/Historical Report Format.xlsx) to get the standard template for writing reports. Copy this template in your report.xlsx file and fill the details.  
   - In report.xlsx, add details like intermittent test case failures, any specific fix you did to run the failed tests, build failures and its fixes, comparison of test cases between SystemZ and x86 arch, etc.
   - Add Build time issues and fixes in **Build issues Report** tab and test failures in **Test case Failures Report** tab.
-  - In all_test_logs.txt, add complete test cases result logs.
-  - For example, consider two versions i.e. 2.2.1 and 2.3.1 are published for Elasticsearch. Its folder structure should look like below:  
+  - In all_test_logs.txt, add complete test cases result logs.  
+  - For example, consider two versions i.e. 2.2.1 and 2.3.1 are published for Elasticsearch. Its folder structure should look like below(also check [this](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/Recipes/ElasticSearch/)):  
   
   \<Your-SVN-folder> -> Loz -> Recipes -> Elasticsearch -> Reports ->  
     **2.2.1** ->  
