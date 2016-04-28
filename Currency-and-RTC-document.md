@@ -68,15 +68,18 @@
 - Once all 7 sub tasks are completed, you main sub task is eligible to close. However this will need a discussion. Will be updating it soon.
 
 # Historical report format
-  - We usually create these reports to transfer our knowledge to the person who will work on it in future. He/she may continue on the moment from where you left the work. Also it will be helpful if he/she works on higher version of same package.
-  - It will be useful for the next person to take control over it.
-  - For this, go to svn and **LoZ** -> **Recipes** -> \<package-name> folder. Create **Reports** folder and add folder named as **\<version>** in it. Create report.xlsx inside that. 
-  - Add details of that package like intermittent test case failures, any specific fix you did to run the failed tests, snippet of failure logs, build failures and its fixes, etc.
+  - We usually create these reports to transfer our knowledge to next person who is going to work on respective task. It will be helpful if he/she works on higher version of same package or on the same version.
+  - For this, you need to go to svn inside **LoZ** -> **Recipes** -> \<package-name> folder. Create **Reports** folder inside it and add folder named as **\<version>** in it. Create report.xlsx inside that. 
+  - - Click [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/Historical Report Format.xlsx) to get the standard template for writing reports. Copy this template in your file and fill the details.  
+  - Add details of that package like intermittent test case failures, any specific fix you did to run the failed tests, build failures and its fixes, etc.
+  - Its recommended to save complete test cases logs in the same folder in **all_test_logs.txt**.
   - For example, Elasticsearch. Consider that two versions i.e. 2.2.1 and 2.3.1 are published. Its folder structure should look like below:  
   \<Your-SVN-folder> -> Loz -> Recipes -> Elasticsearch -> Reports ->  
-  **2.2.1** -> report.xlsx  
-  **2.3.1** -> report.xlsx
-  - Its recommended to save complete test cases logs in the same folder.  
-  - Click [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/Historical Report Format.xlsx) to get the standard template for writing reports. Copy this template in your file and fill the blanks.
+  **2.2.1** -> 
+    report.xlsx all_test_logs.txt
+  **2.3.1** -> 
+    report.xlsx all_test_logs.txt
+    
+  
   - Add Build time issues and fixes in **Build issues Report** tab and test failures in **Test case Failures Report** tab.
 
