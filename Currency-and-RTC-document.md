@@ -2,6 +2,7 @@
 * **Currency work process**
 * **RTC ticket format for Currency work**
 * **Historical report format**
+* Dockerfiles creation story
 
 # Currency work process
   * Currency work is the task where you need to build and verify a package on Linux on z System for its **Latest stable version**.
@@ -81,6 +82,19 @@
       report.xlsx       all_test_logs.txt  
     **2.3.1** ->  
       report.xlsx       all_test_logs.txt   
+
+# Dockerfiles creation story(for Ubuntu)
+  Following would be the structure of this tasks:
+  1. Go to **Verify Dockerfiles** user story [here](https://clm-app.persistent.co.in:9443/ccm/web/projects/LoZ_CM#action=com.ibm.team.workitem.viewWorkItem&id=19602&tab=com.ibm.team.workitem.tab.links)
+  2. Create a task named as **Ubuntu - Dockerization of \<package-name> - \<version>**
+  3. Create 3 subtasks under this as follows:
+    1. Dockerization of \<package-name> - \<version>
+    2. Technical review -\<package-name> - \<version>
+    3. Formatting review - \<package-name> - \<version>
+      - Add description as same as specified in Formatting review of Currency work tasks.
+
+
+  
 
 
 
