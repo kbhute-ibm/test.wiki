@@ -79,6 +79,6 @@ For Ubuntu 16.04:
     ```
   ./gradlew test
   ```
-  _**Notes:**_
-    1. There are few test case failures related to Snappy java compression on s390x architecture those can be ignored.  
-    2. Click [here](https://github.com/apache/incubator-geode/blob/rel/v1.0.0-incubating.M1/README.md) to know more about how to start a locator and server.
+_**Notes:**_
+1. There are few test case failures related to Snappy java compression on s390x architecture those can be ignored.  
+2. Click [here](https://github.com/apache/incubator-geode/blob/rel/v1.0.0-incubating.M1/README.md) to know more about how to start a locator and server.
