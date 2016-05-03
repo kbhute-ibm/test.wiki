@@ -49,9 +49,9 @@ For SLES12-SP1:
 
 For Ubuntu 16.04:
   ```
-	export LANG="en_US.UTF-8"
-	export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
-	export _JAVA_OPTIONS=-Xmx2048m
+  export LANG="en_US.UTF-8"
+  export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
+  export _JAVA_OPTIONS=-Xmx2048m
   ```
 
 ### Step 3: Build and install Apache Geode
