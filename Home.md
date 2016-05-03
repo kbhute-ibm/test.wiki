@@ -1,6 +1,11 @@
 ### Building Apache Geode
 
-Apache Geode 1.0.0M1 has been successfully built and tested for Linux on z Systems. The following instructions can be used for RHEL 7.1, SLES 12 SP1 and Ubuntu 16.04.
+Apache Geode 1.0.0 M1 has been successfully built and tested for Linux on z Systems. The following instructions can be used for RHEL 7.1, SLES 12 SP1 and Ubuntu 16.04.
+
+_**General Notes:**_  
+i) _When following the steps below please use a standard permission user unless otherwise specified._
+
+ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Step 1: Install the Dependencies
 
@@ -26,19 +31,19 @@ For Ubuntu 16.04:
 
 For RHEL7.1:
   ```
-	export JAVA_HOME=/usr/lib/jvm/java
-	export LANG="en_US.UTF-8"
-	export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
-	export _JAVA_OPTIONS=-Xmx2048m
-        export JVM_ARGS="-Xms2048m -Xmx5120m"
+  export JAVA_HOME=/usr/lib/jvm/java
+  export LANG="en_US.UTF-8"
+  export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
+  export _JAVA_OPTIONS=-Xmx2048m
+  export JVM_ARGS="-Xms2048m -Xmx2048m"
   ```      
 For SLES12-SP1:
   ```
-	export JAVA_HOME=/usr/lib64/jvm/java
-	export LANG="en_US.UTF-8"
+  export JAVA_HOME=/usr/lib64/jvm/java
+  export LANG="en_US.UTF-8"
 	export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
         export _JAVA_OPTIONS=-Xmx2048m
-        export JVM_ARGS="-Xms2048m -Xmx5120m"
+        export JVM_ARGS="-Xms2048m -Xmx2048m"
   ```
 For Ubuntu 16.04:
 
@@ -50,8 +55,8 @@ For Ubuntu 16.04:
 
 ### Step 3: Build and install Apache Geode
   1. Get the source
-    
-		git clone https://github.com/apache/incubator-geode.git
+    ```
+      git clone https://github.com/apache/incubator-geode.git
 		cd incubator-geode
 		git checkout rel/v1.0.0-incubating.M1
 
@@ -79,6 +84,11 @@ For Ubuntu 16.04:
     ```
   ./gradlew test
   ```
-_**Notes:**_
-1. There are few test case failures related to Snappy java compression on s390x architecture those can be ignored.  
-2. Click [here](https://github.com/apache/incubator-geode/blob/rel/v1.0.0-incubating.M1/README.md) to know more about how to start a locator and server.
+ Above command may result into few test case failures related to Snappy java compression on s390x architecture. Those can be ignored.  
+
+_**Note:**_ Click [here](https://github.com/apache/incubator-geode/blob/rel/v1.0.0-incubating.M1/README.md) to know more about how to start a locator and server.
+
+### References  
+https://github.com/apache/incubator-geode  
+https://cwiki.apache.org/confluence/display/GEODE/Index
+http://geode.incubator.apache.org/
