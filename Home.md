@@ -36,17 +36,18 @@ For RHEL7.1:
   export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
   export _JAVA_OPTIONS=-Xmx2048m
   export JVM_ARGS="-Xms2048m -Xmx2048m"
-  ```      
+  ```  
+    
 For SLES12-SP1:
   ```
   export JAVA_HOME=/usr/lib64/jvm/java
   export LANG="en_US.UTF-8"
-	export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
-        export _JAVA_OPTIONS=-Xmx2048m
-        export JVM_ARGS="-Xms2048m -Xmx2048m"
+  export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
+  export _JAVA_OPTIONS=-Xmx2048m
+  export JVM_ARGS="-Xms2048m -Xmx2048m"
   ```
-For Ubuntu 16.04:
 
+For Ubuntu 16.04:
   ```
 	export LANG="en_US.UTF-8"
 	export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
@@ -82,7 +83,7 @@ For Ubuntu 16.04:
 
   4. Run test cases(Optional)  
     ```
-  ./gradlew test
+   ./gradlew test
   ```
  Above command may result into few test case failures related to Snappy java compression on s390x architecture. Those can be ignored.  
 
