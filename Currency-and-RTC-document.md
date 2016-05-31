@@ -2,7 +2,7 @@
 * **Currency work process**
 * **RTC ticket format for Currency work**
 * **Historical report format**
-* Dockerfiles creation story
+* **Dockerfiles creation story**
 
 # Currency work process
   * Currency work is the task where you need to build and verify a package on Linux on z System for its **Latest stable version**.
