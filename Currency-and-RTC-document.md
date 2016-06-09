@@ -3,10 +3,11 @@
 * **RTC ticket format for Currency work**
 * **Historical report format**
 * **Dockerfiles creation story**
+* **Dockerfile Format**
 
 # Currency work process
   * Currency work is the task where you need to build and verify a package on Linux on z System for its **Latest stable version**.
-  * Here we design recipes which support various distributions like RHEL 6.6, RHEL 7.1, SLES 11, SLES 12 and Ubuntu 16.04(shortly being a part of currency work) on Linux on z Systems. The existing recipes are kept on [IBM community](https://www.ibm.com/developerworks/community/forums/html/topic?id=5dee144a-7c64-4bfe-884f-751d6308dbdf). We usually work to make this table updated with the latest versions of packages. 
+  * Here we design recipes which support various distributions like RHEL 6.6, RHEL 7.1, SLES 11, SLES 12 and Ubuntu(shortly being a part of currency work) on Linux on z Systems. The existing recipes are kept on [IBM community](https://www.ibm.com/developerworks/community/forums/html/topic?id=5dee144a-7c64-4bfe-884f-751d6308dbdf). We usually work to make this table updated with the latest versions of packages. 
   * To know the latest version of package assigned to you, refer **Latest Stable Version** column of 'Community Packages' tab of [Jenkins Status sheet](http://kportal.persistent.co.in/sites/IBMC/OEPower/Project%20Specific%20Documents/SystemZ_tracking/Jenkins%20Jobs%20Status.xls). Also good to refer **Latest stable version – Reference links** column. The link will take you to the official website of that package. Check latest stable version again before starting work on it.
   * **IMP:** Many packages are already provided by default repositories of that distribution. For ex, MySQL-5.6 we have built from source for RHEL and SLES distributions, however it is already present on one of the Ubuntu default repositories. If you get the package with latest version, then convey this to team and no need to work on that. For RHEL, SLES and Ubuntu, you would get it using 'yum search <pkg_name>', 'zypper search <pkg_name>' and 'apt-get cache <pkg_name>' commands, resp.
   * If the package is not provided in default repositories, you need to refer its respective recipe and modify it in such a way that it would point to latest stable version. Refer the recipe from [IBM community](https://www.ibm.com/developerworks/community/forums/html/topic?id=5dee144a-7c64-4bfe-884f-751d6308dbdf) page.
@@ -29,7 +30,7 @@
     - This task should ideally be owned by yourself.
     -  Please refer a small snippet of ideal tickets structure [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/rtc_currency_work_snippet.png).
 
-* Once above task is created, add 7 sub tasks under this task following same procedure as above:
+* Once above task is created, add 6 sub tasks under this task following same procedure as above:
   1. **Analysis of changes required for latest stable version**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
@@ -62,11 +63,7 @@
        -	Owner: \<Person who has created this recipe>
        -	Changes: \<Modifications from the current published recipe>
 
-  7. **Historical report creation**
-      - This task should ideally be owned by Owner.
-      - Close this ticket only when you have created a report file on svn. File details will be present in **Historical report format** section.
-
-- Once all 7 sub tasks are completed, your main sub task is eligible to close. However this will need a discussion. Will be updating it soon.
+Once all 6 sub tasks are completed, you can mark the main sub task as completed.
 
 # Historical report format
   - We usually create these reports to transfer our knowledge to next person who is going to work on respective task. It will be helpful if he/she works on higher version of same package or on the same version.
@@ -92,9 +89,23 @@
     2. Technical review -\<package-name> - \<version>
     3. Formatting review - \<package-name> - \<version>
       - Add description as same as specified in Formatting review of Currency work tasks.
+	  
+	  
+# Dockerfile Format
+Below is the process to be followed while creating Dockerfiles for packages.
 
+* The packages will be separated as either a Binary package or a Service package.
+* List of packages which have been separated as Binary/Service can be found [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/Packages_list.xlsx).
+* If any of the packages are not listed in the above list, please update the sheet with the package name and type.
+* NOTE: Replace the command-line as per the distro for which the Dockerfile is being created (i.e. yum-rhel, zipper-sles, apt-get Ubuntu).
 
-  
+  1. **Binary Packages**
+     - Can be used as base for building an application. 
+     - Can be run as a container to perform various operation.
+     - May/may not contain CMD at end of dockerfile (depends on the functionality required to be performed by dockerfile).
+     - Refer [Binary_Dockerfile_format](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/Binary_Dockerfile_format.txt) for Binary Dockerfile format.
 
-
-
+  2. **Service Packages**
+     - Contains CMD at end of dockerfile.
+     - The resultant packages can be a server or viewed as web UI.
+     - Refer [Service_Dockerfile_format](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/Service_Dockerfile_format.txt) for Binary Dockerfile format.
