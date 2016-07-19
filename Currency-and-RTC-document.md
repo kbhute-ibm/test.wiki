@@ -29,7 +29,7 @@
     - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc.
     - This task should ideally be owned by yourself.
     -  Please refer a small snippet of ideal tickets structure [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/rtc_currency_work_snippet.png).
-  * In Description field of this task, please add following details in Yes or No format:
+    - In Description field of this task, please add following details in Yes or No format:
        1. Have I checked Latest stable version by myself: Yes/No
        2. Have I checked if this package is available in distribution or not: Yes/No
        3. Is current published recipe working: Yes/No  
