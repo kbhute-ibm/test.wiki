@@ -29,6 +29,14 @@
     - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc.
     - This task should ideally be owned by yourself.
     -  Please refer a small snippet of ideal tickets structure [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/rtc_currency_work_snippet.png).
+  * In Description field of this task, please add following details in Yes or No format:
+       1. Have I checked Latest stable version by myself: Yes/No
+       2. Have I checked if this package is available in distribution or not: Yes/No
+       3. Is current published recipe working: Yes/No  
+          _Note: You can verify above point by checking its Jenkins jobs._
+       4. Is Groovy Script added in your Jenkins job: Yes/No
+       5. Is Poll SCM option set for your Jenkins job: Yes/No
+       6. Have I removed Developers from Mail recipients: Yes/No
 
 * Once above task is created, add 6 sub tasks under this task following same procedure as above:
   1. **Analysis of changes required for latest stable version**
@@ -39,6 +47,7 @@
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
      - Recipe should be uploaded on SVN. Format of recipe name MUST be \<pkg_name>\_\<version>_\<applicable_distro_names_seperated_by_underscore>.md. ex. cAdvisor_0.20.2_rh7_sl12.md  
+
   3. **Update Jenkins jobs**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
