@@ -37,6 +37,7 @@
        4. Is Groovy Script added in Jenkins job: Yes/No
        5. Is Poll SCM option set for Jenkins job: Yes/No
        6. Removed Developers from Mail recipients: Yes/No
+       7. Test reports created: Yes/No
 
 * Once above task is created, add 6 sub tasks under this task following same procedure as above:
   1. **Analysis of changes required for latest stable version**
