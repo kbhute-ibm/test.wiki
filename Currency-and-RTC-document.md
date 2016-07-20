@@ -33,7 +33,7 @@
        1. Checked Latest stable version: Yes/No
        2. Available in distribution: Yes/No
        3. Is current published recipe working: Yes/No  
-          _Note: You can verify above point by checking its Jenkins jobs._
+          _**Note**: You can verify above point by checking its Jenkins jobs._
        4. Is Groovy Script added in Jenkins job: Yes/No
        5. Is Poll SCM option set for Jenkins job: Yes/No
        6. Removed Developers from Mail recipients: Yes/No
