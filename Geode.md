@@ -67,7 +67,7 @@ _**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PA
 
 _**Note:** There are few test case failures which are also are observed on Intel x86 VM when build using IBM JDK. These failures can be ignored._
   
-_**Note:** Click [here](https://github.com/apache/incubator-geode/blob/rel/v1.0.0-incubating.M2/README.md) to know more about how to start a locator and server. In case of ```gfsh command not found error```, set below path to PATH variable:_ 
+_**Note:** Click [here](https://github.com/apache/incubator-geode/blob/rel/v1.0.0-incubating.M2/README.md) to know more about how to start a locator and server. In case of "gfsh command not found error", set below path to PATH variable:_ 
 
 ```
 export PATH=$PATH:/<source_root>/incubator-geode/geode-assembly/build/install/apache-geode/bin
