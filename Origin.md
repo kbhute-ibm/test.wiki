@@ -411,9 +411,7 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
          COPY . /var/lib/haproxy/
         ```
 
-3. Copy your pre-built go folder in to `$GOPATH/src/github.com/openshift/origin/images/release`.
-
-4. Build base images 
+3. Build base images 
  
     __Note:__ If you want to build your own release, you have to git commit all changes back to your git server so that no dirty version remains.
     ```
@@ -421,7 +419,7 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
     hack/build-base-images.sh
     ```
 
-5. Build release 
+4. Build release 
    
    Build below Dockerfile explicitly with tag `openshift/origin-release:golang-1.6` for s390x before running `make release` command.
 
@@ -470,7 +468,7 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
     make release
     ```
 
-6. If you intend to use Auto-scaling feature of OpenShift Origin then OpenShift [origin-metrics](https://github.com/openshift/origin-metrics) images are required to be built:
+5. If you intend to use Auto-scaling feature of OpenShift Origin then OpenShift [origin-metrics](https://github.com/openshift/origin-metrics) images are required to be built:
   - Git clone origin-metrics in a directory of your choosing: 
     ```
       cd /<source_root>/
