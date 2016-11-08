@@ -201,23 +201,24 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
     * `images/builder/docker/custom-docker-builder/Dockerfile`, add scripts for docker installation on s390x:
 
         ```diff
-        @@ -16,7 +16,13 @@
+        @@ -16,10 +16,16 @@
         #
         FROM openshift/origin-base
 
+        -RUN INSTALL_PKGS="gettext automake make docker" && \
         +RUN INSTALL_PKGS="gettext automake make" && \
-        +     yum install -y $INSTALL_PKGS && \
-        +     rpm -V $INSTALL_PKGS && \
-        +     yum clean all
-
+              yum install -y $INSTALL_PKGS && \
+              rpm -V $INSTALL_PKGS && \
+              yum clean all
+        
         +# Install docker
         +RUN mkdir /docker && cd /docker
         +RUN wget ftp://ftp.unicamp.br/pub/linuxpatch/s390x/redhat/rhel7.2/docker-1.10.1-rhel7.2-20160408.tar.gz
         +RUN tar -xvzf docker-1.10.1-rhel7.2-20160408.tar.gz && cp docker-1.10.1-rhel7.2-20160408/docker /usr/bin
-        +
-        ENV HOME /root
-        ADD ./build.sh /tmp/build.sh
-        CMD ["/tmp/build.sh"]
+
+        LABEL io.k8s.display-name="OpenShift Origin Custom Builder Example" \
+       io.k8s.description="This is an example of a custom builder for use with OpenShift Origin."
+
         ```
 
     * `images/node/Dockerfile`, add scripts for openvswitch installation on s390x.
@@ -228,18 +229,16 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
         RUN curl -L -o /etc/yum.repos.d/origin-next-epel-7.repo https://copr.fedoraproject.org/coprs/maxamillion/origin-next/repo/epel-7/maxamillion-origin-next-epel-7.repo && \
         -    INSTALL_PKGS="libmnl libnetfilter_conntrack openvswitch \
         -      libnfnetlink iptables iproute bridge-utils procps-ng ethtool socat openssl \
-        +
-        +INSTALL_PKGS="wget tar make gcc openssl python perl libmnl libnetfilter_conntrack \
-        + libnfnetlink iptables iproute bridge-utils procps-ng ethtool socat openssl \
-       binutils xz kmod-libs kmod sysvinit-tools device-mapper-libs dbus \
+        +    INSTALL_PKGS="wget tar make gcc openssl python perl libmnl libnetfilter_conntrack \
+        +      libnfnetlink iptables iproute bridge-utils procps-ng ethtool socat openssl \
+               binutils xz kmod-libs kmod sysvinit-tools device-mapper-libs dbus \
         -      ceph-common iscsi-initiator-utils" && \
-        +#      ceph-common iscsi-initiator-utils" && \
-        +iscsi-initiator-utils" && \
-        yum install -y $INSTALL_PKGS && \
-        rpm -V $INSTALL_PKGS && \
-        yum clean all && \
-        mkdir -p /usr/lib/systemd/system/origin-node.service.d /usr/lib/systemd/system/docker.service.d && \
-        chmod +x /usr/local/bin/* /usr/bin/openshift-*
+        +      iscsi-initiator-utils" && \
+              yum install -y $INSTALL_PKGS && \
+              rpm -V $INSTALL_PKGS && \
+              yum clean all && \
+              mkdir -p /usr/lib/systemd/system/origin-node.service.d /usr/lib/systemd/system/docker.service.d && \
+              chmod +x /usr/local/bin/* /usr/bin/openshift-*
  
         +RUN mkdir openvswitch && cd ./openvswitch
         +RUN wget http://openvswitch.org/releases/openvswitch-2.4.0.tar.gz
@@ -248,7 +247,7 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
         +
         LABEL io.k8s.display-name="OpenShift Origin Node" \
         io.k8s.description="This is a component of OpenShift Origin and contains the software for individual nodes when using SDN."
-        VOLUME /etc/origin/node
+       VOLUME /etc/origin/node
         ```
 
     * `images/openvswitch/Dockerfile`, add scripts for openvswitch installation on s390x.
@@ -266,10 +265,10 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
         +RUN yum install -y wget tar make gcc openssl python perl && yum clean all 
         +
         +# Install openvswitch from the source
-        +RUN mkdir openvswitch && cd ./openvswitch
-        +RUN wget http://openvswitch.org/releases/openvswitch-2.4.0.tar.gz
-        +RUN tar -xvf openvswitch-2.4.0.tar.gz
-        +RUN cd openvswitch-2.4.0/ && ./configure && make && make install
+        +RUN mkdir openvswitch && cd ./openvswitch && \
+        +    wget http://openvswitch.org/releases/openvswitch-2.4.0.tar.gz && \
+        +    tar -xvf openvswitch-2.4.0.tar.gz && 
+        +    cd openvswitch-2.4.0/ && ./configure && make && make install
         +
         +RUN    yum clean all && \
              chmod +x /usr/local/bin/*
