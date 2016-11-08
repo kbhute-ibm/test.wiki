@@ -110,23 +110,6 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
          )
          readonly OS_CROSS_COMPILE_TARGETS=(
            cmd/openshift
-        @@ -349,7 +350,11 @@ function os::build::export_targets() {
-           binaries=($(os::build::binaries_from_targets "${targets[@]}"))
- 
-           platforms=("${OS_BUILD_PLATFORMS[@]:+${OS_BUILD_PLATFORMS[@]}}")
-
-           if [[ ${#platforms[@]} -eq 0 ]]; then
-             platforms=("$(os::build::host_platform)")
-           fi
-         }
-        @@ -435,6 +440,8 @@ function os::build::place_bins() {
-                 for file in "${OS_BINARY_RELEASE_CLIENT_EXTRA[@]}"; do
-                   cp "${file}" "${release_binpath}/"
-                 done
-		 
-                 if [[ $platform == "windows/amd64" ]]; then
-                   platform="windows" OS_RELEASE_ARCHIVE="openshift-origin-client-tools" os::build::archive_zip         "${OS_BINARY_RELEASE_CLIENT_WINDOWS[@]}"
-                 elif [[ $platform == "darwin/amd64" ]]; then
         @@ -442,15 +449,19 @@ function os::build::place_bins() {
                  elif [[ $platform == "linux/386" ]]; then
                    platform="linux/32bit" OS_RELEASE_ARCHIVE="openshift-origin-client-tools" os::build::archive_tar "${OS_BINARY_RELEASE_CLIENT_LINUX[@]}"
@@ -206,12 +189,9 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
  
         -RUN INSTALL_PKGS="which git tar wget hostname sysvinit-tools util-linux bsdtar epel-release \
         -      socat ethtool device-mapper iptables tree findutils nmap-ncat e2fsprogs xfsprogs lsof" && \
-        -    yum install -y $INSTALL_PKGS && \
 
-        +RUN INSTALL_PKGS="which git tar wget socat hostname sysvinit-tools util-linux ethtool bsdtar" && \
-        +     yum install -y $INSTALL_PKGS && \
-        +     rpm -V $INSTALL_PKGS && \
-        +     yum clean all && \
+        +RUN INSTALL_PKGS="which git tar wget hostname sysvinit-tools util-linux bsdtar \
+              socat ethtool tree findutils nmap-ncat e2fsprogs xfsprogs lsof" && \
               rpm -V $INSTALL_PKGS && \
               yum clean all && \
               mkdir -p /var/lib/origin
