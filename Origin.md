@@ -534,10 +534,57 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
     fi
     ```
   * Run tests  
+    - Add support for s390x in `kubelet_test.go` to fix _nodes_ related test case failures. For this, modify `./vendor/k8s.io/kubernetes/pkg/kubelet/kubelet_test.go` as follows:  
+
+
+    ```diff
+    @@ -32,6 +32,7 @@ import (
+            "testing"
+            "time"
+
+    +       goruntime "runtime"
+            cadvisorapi "github.com/google/cadvisor/info/v1"
+            cadvisorapiv2 "github.com/google/cadvisor/info/v2"
+            "github.com/stretchr/testify/assert"
+    @@ -2801,8 +2802,8 @@ func TestUpdateNewNodeStatus(t *testing.T) {
+                                    BootID:                  "1b3",
+                                    KernelVersion:           "3.16.0-0.bpo.4-amd64",
+                                    OSImage:                 "Debian GNU/Linux 7 (wheezy)",
+    -                               OperatingSystem:         "linux",
+    -                               Architecture:            "amd64",
+    +                               OperatingSystem:         goruntime.GOOS,
+    +                               Architecture:            goruntime.GOARCH,
+                                    ContainerRuntimeVersion: "test://1.5.0",
+                                    KubeletVersion:          version.Get().String(),
+                                    KubeProxyVersion:        version.Get().String(),
+    @@ -3049,7 +3050,7 @@ func TestUpdateExistingNodeStatus(t *testing.T) {
+                                    KernelVersion:           "3.16.0-0.bpo.4-amd64",
+                                    OSImage:                 "Debian GNU/Linux 7 (wheezy)",
+                                    OperatingSystem:         "linux",
+    -                               Architecture:            "amd64",
+    +                               Architecture:            "s390x",
+                                    ContainerRuntimeVersion: "test://1.5.0",
+                                    KubeletVersion:          version.Get().String(),
+                                    KubeProxyVersion:        version.Get().String(),
+    @@ -3332,8 +3333,8 @@ func TestUpdateNodeStatusWithRuntimeStateError(t *testing.T) {
+                                    BootID:                  "1b3",
+                                    KernelVersion:           "3.16.0-0.bpo.4-amd64",
+                                    OSImage:                 "Debian GNU/Linux 7 (wheezy)",
+    -                               OperatingSystem:         "linux",
+    -                               Architecture:            "amd64",
+    +                               OperatingSystem:         goruntime.GOOS,
+    +                               Architecture:            goruntime.GOARCH,
+                                    ContainerRuntimeVersion: "test://1.5.0",
+                                    KubeletVersion:          version.Get().String(),
+                                    KubeProxyVersion:        version.Get().String(),
 
     ```
-    make test PERMISSIVE_GO=y
-    ```
+
+    - Now run all test cases
+
+      ```
+      make test PERMISSIVE_GO=y
+      ```
 
 __Notes:__ 
   1. PERMISSIVE_GO=y argument is used to bypass a check used for Go 1.6.  
