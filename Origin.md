@@ -192,6 +192,7 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
 
         +RUN INSTALL_PKGS="which git tar wget hostname sysvinit-tools util-linux bsdtar \
         +     socat ethtool tree findutils nmap-ncat e2fsprogs xfsprogs lsof" && \
+              yum install -y $INSTALL_PKGS && \
               rpm -V $INSTALL_PKGS && \
               yum clean all && \
               mkdir -p /var/lib/origin
