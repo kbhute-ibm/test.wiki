@@ -533,8 +533,8 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
         go test ${gotest_flags} ${test_packages}
     fi
     ```
-  * Run tests  
-    - Add support for s390x in `kubelet_test.go` to fix _nodes_ related test case failures. For this, modify `./vendor/k8s.io/kubernetes/pkg/kubelet/kubelet_test.go` as follows:  
+
+  * Add support for s390x in `kubelet_test.go` to fix _nodes_ related test case failures. For this, modify `./vendor/k8s.io/kubernetes/pkg/kubelet/kubelet_test.go` as follows:  
 
 
     ```diff
@@ -580,14 +580,14 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
 
     ```
 
-    - Now run all test cases
+  * Run all tests  
 
       ```
       make test PERMISSIVE_GO=y
       ```
 
 __Notes:__ 
-  1. PERMISSIVE_GO=y argument is used to bypass a check used for Go 1.6.  
+  1. PERMISSIVE_GO=y argument is used to bypass a check for Go 1.6.  
   2. There is one failing test case regarding HTTPProbeChecker, etc. which we can skip for this version.
    
 ## Reference
