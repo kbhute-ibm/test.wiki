@@ -220,6 +220,28 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
        io.k8s.description="This is an example of a custom builder for use with OpenShift Origin."
 
         ```
+    * `images/ipfailover/keepalived/Dockerfile`, add build steps to install keepalive on s390x.
+        ```diff  
+        @@ -5,10 +5,17 @@
+         #
+         FROM openshift/origin
+ 
+        -RUN INSTALL_PKGS="kmod keepalived iproute psmisc nmap-ncat net-tools" && \
+        +RUN INSTALL_PKGS="kmod iproute psmisc nmap-ncat net-tools wget tar git gcc openssl-devel make" && \
+             yum install -y $INSTALL_PKGS && \
+             rpm -V $INSTALL_PKGS && \
+             yum clean all
+        +
+        +# Build and install keepalived
+        +RUN wget http://www.keepalived.org/software/keepalived-1.2.24.tar.gz && \
+        +    tar -xvf keepalived-1.2.24.tar.gz && \
+        +    cd keepalived-1.2.24 && \
+        +    ./configure && make && make install
+        +
+         COPY . /var/lib/ipfailover/keepalived/
+         
+         LABEL io.k8s.display-name="OpenShift Origin IP Failover" \
+        ```
 
     * `images/node/Dockerfile`, add scripts for openvswitch installation on s390x.
         ```diff
