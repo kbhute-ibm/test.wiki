@@ -233,9 +233,9 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
              yum clean all
         +
         +# Build and install keepalived
-        +RUN wget http://www.keepalived.org/software/keepalived-1.2.24.tar.gz && \
-        +    tar -xvf keepalived-1.2.24.tar.gz && \
-        +    cd keepalived-1.2.24 && \
+        +RUN git clone https://github.com/acassen/keepalived.git && \
+        +    cd keepalived && \
+        +    git checkout v1.2.13 && \
         +    ./configure && make && make install
         +
          COPY . /var/lib/ipfailover/keepalived/
@@ -317,13 +317,13 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
              yum clean all && \
         -    curl https://storage.googleapis.com/golang/go$VERSION.linux-amd64.tar.gz | tar -C /usr/local -xzf - && \
         -    go get golang.org/x/tools/cmd/cover github.com/tools/godep github.com/golang/lint/golint && \
-        +wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz && \
-        +chmod ugo+r go1.7.1.linux-s390x.tar.gz && \
-        +tar -C /usr/local -xzf go1.7.1.linux-s390x.tar.gz && \
-        +cd /usr/bin && \
-        +ln gcc s390x-linux-gnu-gcc
+        +    wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz && \
+        +    chmod ugo+r go1.7.1.linux-s390x.tar.gz && \
+        +    tar -C /usr/local -xzf go1.7.1.linux-s390x.tar.gz && \
+        +    cd /usr/bin && \
+        +    ln gcc s390x-linux-gnu-gcc
         +
-        +RUN go get golang.org/x/tools/cmd/cover github.com/tools/godep github.com/golang/lint/golint && \
+        +    RUN go get golang.org/x/tools/cmd/cover github.com/tools/godep github.com/golang/lint/golint && \
              touch /os-build-image
  
          # Allows building Origin sources mounted using volume
@@ -336,31 +336,17 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
          #       with gid support.
          #
         -RUN INSTALL_PKGS="haproxy iptables lsof" && \
-        -    yum install -y $INSTALL_PKGS && \
+        +RUN INSTALL_PKGS="git  java-1.8.0-openjdk gcc-c++ tar  openssl  \
+        +       openssl-devel pcre pcre-devel make iptables lsof" && \
+            yum install -y $INSTALL_PKGS && \
         -    rpm -V $INSTALL_PKGS && \
         -    mkdir -p /var/lib/containers/router/{certs,cacerts} && \
-        +RUN yum install --nogpgcheck -y \
-        +        git \
-        +        java-1.8.0-openjdk \
-        +        gcc-c++ \
-        +        tar \
-        +        openssl \
-        +        openssl-devel \
-        +        pcre \
-        +        pcre-devel \
-        +        make
-        +RUN yum clean all
-        +
-        +# Clone the source code of HAProxy from github
-        +#RUN git clone http://git.haproxy.org/git/haproxy-1.6.git
-        +RUN wget http://www.haproxy.org/download/1.6/src/haproxy-1.6.9.tar.gz && tar xzvf haproxy-1.6.9.tar.gz
+        +    rpm -V $INSTALL_PKGS
         +
         +# Build and install Node.js
-        +RUN cd haproxy-1.6.9 && make TARGET=linux26 USE_OPENSSL=1 && make install
-        +
-        +
-        +
-        +
+        +RUN wget http://www.haproxy.org/download/1.6/src/haproxy-1.6.9.tar.gz && tar xzvf haproxy-1.6.9.tar.gz && \
+        +    cd haproxy-1.6.9 && make TARGET=linux26 USE_OPENSSL=1 && make install
+
         +RUN mkdir -p /var/lib/containers/router/{certs,cacerts} && \
              mkdir -p /var/lib/haproxy/{conf,run,bin,log} && \
              touch /var/lib/haproxy                        /conf/{{os_http_be,os_edge_http_be,os_tcp_be,os_sni_passthrough,os_reencrypt,os_edge_http_expose,os_edge_http_redirect}.map,haproxy.config} && \
