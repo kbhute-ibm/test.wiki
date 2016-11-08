@@ -3,7 +3,7 @@
 
 # Building OpenShift Origin
 
-[OpenShift Origin V3](https://github.com/openshift/origin) is a distribution of Kubernetes optimized for continuous application development and multi-tenant deployment. The instructions provided below specify the steps to build OpenShift Origin 1.1.3 on Linux on the IBM z Systems for RHEL 7.1 and RHEL 7.2.
+[OpenShift Origin V3](https://github.com/openshift/origin) is a distribution of Kubernetes optimized for continuous application development and multi-tenant deployment. The instructions provided below specify the steps to build OpenShift Origin 1.3.1 on Linux on the IBM z Systems for RHEL 7.2.
 
 ### _**General Notes:**_  
 1. _When following the steps below please use a standard permission user unless otherwise specified._
