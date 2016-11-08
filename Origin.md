@@ -191,7 +191,7 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
         -      socat ethtool device-mapper iptables tree findutils nmap-ncat e2fsprogs xfsprogs lsof" && \
 
         +RUN INSTALL_PKGS="which git tar wget hostname sysvinit-tools util-linux bsdtar \
-              socat ethtool tree findutils nmap-ncat e2fsprogs xfsprogs lsof" && \
+        +     socat ethtool tree findutils nmap-ncat e2fsprogs xfsprogs lsof" && \
               rpm -V $INSTALL_PKGS && \
               yum clean all && \
               mkdir -p /var/lib/origin
