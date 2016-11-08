@@ -195,12 +195,6 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
               rpm -V $INSTALL_PKGS && \
               yum clean all && \
               mkdir -p /var/lib/origin
- 
-        +RUN wget https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm && \
-        +    rpm -Uvh epel-release-latest-7.noarch.rpm
-        +
-         LABEL io.k8s.display-name="OpenShift Origin Centos 7 Base" \
-               io.k8s.description="This is the base image from which all OpenShift Origin images inherit."
         ```
 
     * `images/builder/docker/custom-docker-builder/Dockerfile`, add scripts for docker installation on s390x:
