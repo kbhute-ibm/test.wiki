@@ -589,6 +589,7 @@ __Note:__ In order to use OpenShift Origin you must generate core OpenShift Dock
 __Notes:__ 
   1. PERMISSIVE_GO=y argument is used to bypass a check for Go 1.6.  
   2. There is one failing test case regarding HTTPProbeChecker, etc. which we can skip for this version.
+  3. If in case you require to rerun `make test` command, run `make update` first to update to clean up cache.
    
 ## Reference
 https://github.com/openshift/origin
