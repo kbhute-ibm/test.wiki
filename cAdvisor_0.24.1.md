@@ -38,7 +38,7 @@ _**General Notes:**_
 	Ubuntu 16.04/16.10:
     ```
 		sudo apt-get update
-		sudo apt-get install -y git golang libseccomp-devel
+		sudo apt-get install -y git golang libseccomp-dev
     ```
 	
 2. Export go path
