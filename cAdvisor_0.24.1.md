@@ -115,7 +115,7 @@ _**General Notes:**_
      package winio
     ```
 
-    _**Note:** These test cases were also observed on x86 platform._
+    _**Note:** These test cases failures were also observed on x86 platform._
     * Run test cases
     ```
          cd $GOPATH/src/github.com/google/cadvisor 
