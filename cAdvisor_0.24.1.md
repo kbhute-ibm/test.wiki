@@ -9,12 +9,12 @@ Below versions of cAdvisor are available in respective distributions at the time
 
 *    Ubuntu 16.04 and 16.10 have `0.20.5`
 
-The instructions provided below specify the steps to build cAdvisor version 0.23.8 on Linux on the IBM z Systems for RHEL 7.1/7.2, SLES 12/12-SP1 and Ubuntu 16.04.
+The instructions provided below specify the steps to build cAdvisor version 0.23.8 on Linux on the IBM z Systems for RHEL 7.1/7.2/7.3, SLES 12/12-SP1 and Ubuntu 16.04/16.10:
 
 _**General Notes:**_   
 - _When following the steps below please use a standard permission user unless otherwise specified._     
 - _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
-- _It is recommended to use `cadvisor 0.20.5` on Kernel version < 4.4_
+- _It is recommended to use `cadvisor 0.24.1` on Kernel version >= 4.4_
 
 ### Prerequisites:
 * go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7) recipe)  _For Ubuntu, use apt-get to install golang package from the repository._
