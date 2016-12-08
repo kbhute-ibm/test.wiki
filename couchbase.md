@@ -47,7 +47,7 @@ _**General Notes:**_
 
   *	To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7) recipe
 
-  *   To install Erlang, please refer 
+  *   To install Erlang 17.4,  
     * For RHEL 6.8 and RHEL 7.x, refer [Erlang 17.4](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-RHEL7)  recipe
 
     * For SLES12, refer [Erlang SLES12](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-SLES12) recipe 
