@@ -50,7 +50,7 @@ _**General Notes:**_
   *   To install Erlang 17.4,  
     * For RHEL 6.8 and RHEL 7.x, refer [Erlang 17.4](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-RHEL7)  recipe
 
-    * For SLES12, refer [Erlang SLES12](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-SLES12) recipe 
+    * For SLES12, refer [Erlang 17.4](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-SLES12) recipe 
     
     * For Ubuntu 16.04/16.10 follow the instructions below
 	    ```
@@ -60,7 +60,8 @@ _**General Notes:**_
 	    As Root user,
 	    ```	
 		wget http://www.erlang.org/download/otp_src_17.4.tar.gz  
-	    ```  	  
+	    ```
+
 	    As regular user,  
 	    ```
 		tar zxvf otp_src_17.4.tar.gz
@@ -68,8 +69,8 @@ _**General Notes:**_
 		export ERL_TOP=`pwd`
 		./configure --prefix=/usr
 		make
-	    ```  
-            As Root user,  
+	  ```  
+As Root user,  
 	    ```		
 		cd /<source_root>/otp_src_17.4
 		make install
