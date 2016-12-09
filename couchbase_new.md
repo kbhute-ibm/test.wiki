@@ -115,7 +115,7 @@ _**General Notes:**_
 
     * **Python**(2.7.12)
       * Please refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x) recipe to build Python 2.7.12
-      * As Couchbase needs Python 2.7.12, python binary needs to point to Python 2.7.12 on your system. To do that follow below instructions:  
+      * Couchbase 4.1.0 has a dependency on Python 2.7.12:  
       ```
         sudo mv /usr/bin/python /usr/bin/python_old
         sudo ln -s <python-2.7.12-build-location>/bin/python /usr/bin/  
