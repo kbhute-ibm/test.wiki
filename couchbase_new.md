@@ -113,6 +113,16 @@ _**General Notes:**_
       sudo rpm -ivh libicu-devel-50.1.2-11.el7.s390x.rpm libicu-50.1.2-11.el7.s390x.rpm
       ```
 
+    * **Python**(2.7.12)
+      * Please refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x) recipe to build Python 2.7.12
+      * As Couchbase needs Python 2.7.12, python binary needs to point to Python 2.7.12 on your system. To do that follow below instructions:  
+      ```
+        sudo mv /usr/bin/python /usr/bin/python_old
+        sudo ln -s <python-2.7.12-build-location>/bin/python /usr/bin/  
+        python -V  
+      ```    
+      _**Note:** ```python -V``` should show ```2.7.12```._
+
 #### Step 2 : Update configuration to use gcc-6 and g++-6 **(Ubuntu 16.10 Only)**    
      
 	  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-6 40
@@ -178,30 +188,13 @@ _**General Notes:**_
 		make
 		
 		
-*   Testing Couchbase
+*   Run the test cases using ctest tool
 
-  * For RHEL 6.8
-
-    * Build Python 2.7.12 dependency using [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x) recipe
-
-    * Update existing Python binary to use Python 2.7.12  
-      ```
-      sudo mv /usr/bin/python /usr/bin/python_old  
-      sudo ln -s <python-2.7.12-build-location>/bin/python /usr/bin/  
-      python -V  
-      ```  
-      _**Note:** ```python -V``` should show ```2.7.12``.`_
-
-  * Run the test cases using ctest tool
     ```
 	cd /<source_root>/couchbase/build/
 	ctest
     ```    
 
-  * For RHEL 6.8  
-    ```
-      sudo mv /usr/bin/python_old /usr/bin/python
-    ```
 
 #### Step 5 : Start the server
 			
