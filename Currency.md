@@ -72,7 +72,10 @@
        -	Technical Review Ticket: \<Ticket number of Tech review if any>
        -	Published Version: \<Version Currently published>
        -	Owner: \<Person who has created this recipe>
-       -	Changes: \<Modifications from the current published recipe>
+       -	Changes: \<Modifications from the current published recipe>  
+  6. **Update jenkins jobs on ecos0017**
+     - This task is required to create so that once the item goes in currency, whatever changes are incorporated in recipe should be directly updated in ecos0017 jobs to keep consistency.
+     - This task should be assigned to Permanent owners of the jenkins jobs. Refer the owners and packages [here](http://kportal.persistent.co.in/sites/IBMC/OEPower/_layouts/xlviewer.aspx?id=/sites/IBMC/OEPower/Project%20Specific%20Documents/SystemZ_tracking/All%20Jenkins%20Jobs%20Details.xlsx&Source=http%3A%2F%2Fkportal%2Epersistent%2Eco%2Ein%2Fsites%2FIBMC%2FOEPower%2FProject%2520Specific%2520Documents%2FForms%2FAllItems%2Easpx%3FRootFolder%3D%252Fsites%252FIBMC%252FOEPower%252FProject%2520Specific%2520Documents%252FSystemZ%255Ftracking%26FolderCTID%3D0x01200018685F71BCD8014AB08FC9EAA4C558D0&DefaultItemOpen=1).
 
 Once the recipe for your version is uploaded on IBM community, you can mark the main sub task as completed.
 
@@ -242,5 +245,6 @@ Agenda –
        * Also can be used for any Adhoc tasks, debugging, etc.  
        * Read/write permissions are given to everyone in the team.  
        * Ecos0017 will be just for continuous integration. All permissions are revoked. Only read access to all.  
+
 
 
