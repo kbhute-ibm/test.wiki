@@ -13,12 +13,6 @@ The instructions provided below specify the steps to build CouchDB version 2.0.0
  * _When following the steps below please use a standard permission user unless otherwise specified._  
  * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it_  
 
-
-### Prerequisites
-
-* Erlang 19.2 (RHEL & SLES)
-  -- Instructions for building Erlang 19.2 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang)
-  
 ##Step 1 : Building CouchDB
 ####1.1) Install dependencies  
 •	RHEL 6.8   
