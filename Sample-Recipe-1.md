@@ -1,10 +1,3 @@
-<!---PACKAGE:CouchDB--->
-<!---DISTRO:RHEL 6.6:1.6.1--->
-<!---DISTRO:RHEL 7.1:1.6.1--->
-<!---DISTRO:SLES 11:1.6.1--->
-<!---DISTRO:SLES 12:1.6.1--->
-<!---DISTRO:Ubuntu 16.x:Distro--->
-
 #Building CouchDB
 
 Below versions of CouchDB are available in respective distributions at the time of this recipe creation:
