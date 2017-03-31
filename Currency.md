@@ -9,16 +9,16 @@
 * **Currency Optimization (PPT contents)**
 
 # Currency work process  
-  * Currency work is the task where you need to build and verify a package on Linux on z System for its **Latest stable version**.
-  * Here we design recipes which support various distributions like RHEL 6.6, RHEL 7.1, SLES 11, SLES 12 and Ubuntu 16.04 on Linux on z Systems. The existing recipes are kept on [IBM community](https://www.ibm.com/developerworks/community/forums/html/topic?id=5dee144a-7c64-4bfe-884f-751d6308dbdf). We usually work to make this table updated with the latest versions of packages. 
-  * To know the latest version of package assigned to you, refer **Latest Stable Version** column of 'Community Packages' tab of [Jenkins Status sheet](http://kportal.persistent.co.in/sites/IBMC/OEPower/Project%20Specific%20Documents/SystemZ_tracking/Jenkins%20Jobs%20Status.xls). Also good to refer **Latest stable version â€“ Reference links** column. The link will take you to the official website of that package. Check latest stable version again before starting work on it.
+  * Currency work is ongoing activity where recipes listed on [IBM community](https://www.ibm.com/developerworks/community/forums/html/topic?id=5dee144a-7c64-4bfe-884f-751d6308dbdf) are updated to latest version. Every time the new version is released for a package, its respective recipe needs to be updated for s390x. One needs to identify changes required for latest version and accordingly update the recipe. 
+
+  * We design recipes which support various distributions like RHEL 6, RHEL 7.1, 7.2, 7.3, SLES 11, SLES 12, 12 SP1/12 SP2 and Ubuntu 16.04/16.10 on Linux on IBM z Systems. 
+
   * **IMP:** Many packages are already provided by default repositories of that distribution. For ex, MySQL-5.6 we have built from source for RHEL and SLES distributions, however it is already present on one of the Ubuntu default repositories. If you get the package with latest version, then convey this to team and no need to work on that. For RHEL, SLES and Ubuntu, you would get it using 'yum search <pkg_name>', 'zypper search <pkg_name>' and 'apt-get cache <pkg_name>' commands, resp. Please check the same [here](http://9.12.19.59:5001/#/).
   * If the package is not provided in default repositories, you need to refer its respective recipe and modify it in such a way that it would point to latest stable version. Refer the recipe from [IBM community](https://www.ibm.com/developerworks/community/forums/html/topic?id=5dee144a-7c64-4bfe-884f-751d6308dbdf) page.
   * If extra changes are required for building latest version, add them in the SVN recipe and commit it on SVN. On SVN, you would get recipe which are kept on IBM community page. Add required changes in it.
   * Also you need to create 'changes.txt' file in the same folder. This file consists of diff of changes between IBM recipe and your recipe. For ex. If existing version of a package is 1.2.3 on IBM page and latest version is 2.3.4, then this file should have diff of 1.2.3 and 2.3.4.
   * Your recipe will later replace IBM community recipe and table links will be updated accordingly.
-  * Also add/update jenkins jobs and dockerfiles for the package  accordingly on SVN.
-  * Send the recipe for review to someone.
+  * Also add/update jenkins jobs on ecos0023 for the package  accordingly on SVN.
 
 # RTC ticket format - Rational Team Concert
 
@@ -29,9 +29,10 @@
   * Go to Currency work user story (currently assigned to Koumudini Bhute)
   * Select 'Create child work item' from the drop down at left-> Task -> \<package_name> - \<version>   
     ex. **cAdvisor - 0.20.2**
-    - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc.
+    - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, tags, Task Complexity, etc.
     - This task should ideally be owned by yourself.
     -  Please refer a small snippet of ideal tickets structure [here](https://svn.persistent.co.in/svn/Opensource_Ecosystem_for_POWER/LoZ/docs/rtc_currency_work_snippet.png).
+    - **Set complexity**
     - **NEW: In Description field of this task, please add following details in Yes or No format:**
        1. **Checked Latest stable version: Yes/No**
        2. **Package available in distribution: Yes/No**
@@ -45,25 +46,23 @@
        9. **Recipe updated for RH(7.1,7.2,RHEL7.3), SL(12,SP1), RH(6.8), SL(11-SP4) & Ub(16.04,16.10):** Yes/No  
        10. **Took changes from Published Recipes folder:** Yes/No
 
-* Once above task is created, add 6 sub tasks under this task following same procedure as above:
+* Once above task is created, add 5 sub tasks under this task following same procedure as above:
   1. **Analysis of changes required for latest stable version**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
      - Add Description to this ticket if any.
+     - Add Estimate and Time remaining accordingly.  
   2. **Update recipe**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
      - Recipe should be uploaded on SVN. Format of recipe name MUST be \<pkg_name>\_\<version>_\<applicable_distro_names_seperated_by_underscore>.md. ex. cAdvisor_0.20.2_rh7_sl12.md  
 
-  3. **Update Jenkins jobs**
+  3. **Update Jenkins jobs on ecos0023**
      - Add necessary details like Owned by, Planned for, Priority, Estimate, Time Remaining, Due Date, etc. 
      - This task should ideally be owned by yourself.
      - You would need to add/update jenkins jobs for the package you are working on. To go to Jenkins Dashboard, click [here](http://ecos0017.pok.stglabs.ibm.com/jenkins/).
-  4. **Technical Review - \<pkg_name>_\<version>**
-     - This task should ideally be owned by someone else.
-     - Assign this task to someone if and only if above 4 tasks are completed.
-     - If there is any issue in the recipe then reassign this back to the owner
-  5. **Formatting review - \<pkg_name>_\<version>**
+
+  4. **Formatting review - \<pkg_name>_\<version>**
      - This task should ideally be owned by Amod or Shahid.
      - Make sure that before assigning this task to any of them, your all above jobs are marked as completed.
      - **IMP:** This ticket MUST have following details in its Description field:
@@ -73,7 +72,7 @@
        -	Published Version: \<Version Currently published>
        -	Owner: \<Person who has created this recipe>
        -	Changes: \<Modifications from the current published recipe>  
-  6. **Update jenkins jobs on ecos0017**
+  5. **Update jenkins jobs on ecos0017**
      - This task is required to create so that once the item goes in currency, whatever changes are incorporated in recipe should be directly updated in ecos0017 jobs to keep consistency.
      - This task should be assigned to Permanent owners of the jenkins jobs. Refer the owners and packages [here](http://kportal.persistent.co.in/sites/IBMC/OEPower/_layouts/xlviewer.aspx?id=/sites/IBMC/OEPower/Project%20Specific%20Documents/SystemZ_tracking/All%20Jenkins%20Jobs%20Details.xlsx&Source=http%3A%2F%2Fkportal%2Epersistent%2Eco%2Ein%2Fsites%2FIBMC%2FOEPower%2FProject%2520Specific%2520Documents%2FForms%2FAllItems%2Easpx%3FRootFolder%3D%252Fsites%252FIBMC%252FOEPower%252FProject%2520Specific%2520Documents%252FSystemZ%255Ftracking%26FolderCTID%3D0x01200018685F71BCD8014AB08FC9EAA4C558D0&DefaultItemOpen=1).
 
@@ -168,7 +167,7 @@ Changes:
 
   ************************************************************
 
-  In above example, Apache Zookeeper was present only on Ubuntu repository by default. Your package may present on various distributions, list them one by one accordingly.
+  **Note:** In above example, Apache Zookeeper was present only on Ubuntu repository by default. Your package may present on various distributions, list them one by one accordingly.
 
   5. **IMP**: Even if a package is present on distribution by default, we have to provide instructions for building latest stable version of that package on all distributions. For ex, in case of Apache Zookeeper, version 3.4.8 is present on Ubuntu repository by default,  we still MUST create recipe for Ubuntu for version 3.5.1 along with RHEL and SLES.
 
@@ -189,11 +188,16 @@ Changes:
 
     Ubuntu 16.04 has `3.4.8`
 
-  The instructions provided below specify the steps to build Apache ZooKeeper v3.4.8 on Linux on the IBM z Systems for RHEL 6/7 and SLES 11/12.
+  The instructions provided below specify the steps to build Apache ZooKeeper v3.4.8 on Linux on the IBM z Systems for following distributions:  
+  * RHEL (6.8, 7.1, 7.2, 7.3)
+  * SLES (12, 12 SP1, 12 SP2)
+  * Ubuntu (16.04, 16.10)
 
   ************************************************************  
   This line should be followed by General Notes section and rest of the recipe is as same as we do.
 
+* Add references if missing  
+* For more details related to formatting, please refer Recipe format.doc in ~/LoZ/recipes/Recipe Template/ on svn.
 
 # Currency Optimization (PPT contents)
 Agenda –  
@@ -222,15 +226,23 @@ Agenda –
         * For timeout related test cases, increase timeout value.  
         * Compulsorily keep a note in jenkins job itself with the reason for excluded test cases.  
 
-  **Complexity**  
-       * Once currency item is assigned to a developer, at max 1 day he/she should spend on analyzing the complexity.   
-       * Refer Complexity mapping section of Definitions tab in [Currency tracker sheet](http://kportal.persistent.co.in/sites/IBMC/OEPower/Project%20Specific%20Documents/SystemZ_tracking/Jenkins%20Jobs%20Status.xls)  
+  **Complexity**   
+       * Once currency item is assigned to a developer, at max 1 day he/she should spend on analyzing the complexity. 
        * Depending upon complexity, developer must add no. of hours in his analysis ticket.  
        * The total number of hours is an addition of three tickets i.e. analysis, update recipe & update Jenkins jobs  
        * Anytime when a developer feels the complexity needs to be corrected, raise a flag with proper justification.  
 
-  **Currency automation**
-       * Automation of porting ofnpackage with the help of Jenkins job  
+
+| Complexity  | Total Efforts(in days)  |  Root Cause |
+|---|---|---|
+|   Very Complex|  > 10 |  More time and changes needed than complex |
+|  Complex | 5 to 10  | Requires code change, Architecture related test cases failures, etc.  |
+|  Medium |  2 to 4 |  Build failures, test case failures, etc. |
+|  Simple(Automation) |  1 |  More changes than version change |
+| Very Simple | < 1 | Very small changes required |
+
+  **Currency automation**  
+       * Automation of porting of package with the help of Jenkins job  
        * Starting point should be Jenkins itself.  
        * Only 3 RTC children tickets will be created: Analysis of latest version, Update recipe & Update jenkins job  
        * Put 'Automation' tag in main ticket. eg. 31722. Docker Compose - 1.8.0(Automation)  
@@ -246,5 +258,25 @@ Agenda –
        * Read/write permissions are given to everyone in the team.  
        * Ecos0017 will be just for continuous integration. All permissions are revoked. Only read access to all.  
 
+* Difference between ecos0017 and ecos0023:  
+  * ecos0017 has docker cloud support. The jobs on ecos0017 are triggered in particular interval i.e. mostly once in a week. 
+  * Jobs should be created on ecos0017 for all packages present on IBM table.
+  * No. of distributions present in a recipe = no. of jenkins jobs to be created
+  * Same jobs should be updated if recipe is updated on IBM table for latest version
+  * In short, ecos0017 is used for maintenance of IBM table recipes.
+  * One has just read only rights of ecos0017. No slave nodes can be created.
+  * On ecos0023, one can create n number of slave nodes.
+  * Its mainly used for debugging, exploring any adhoc task, etc.
 
-
+* Currency flow for new comers:  
+  * We generally have currency meeting every alternate Monday.  
+  * Refer "Currency targeted for <sprint no.>" mail on outlook. This mail will include packages on your name which are targeted for next currency meeting
+  * Pick up packages based on priorities. Check jenkins jobs(ecos0017) for the same package for earlier version. Get them on ecos0023 and try to execute same with just version change on private slave node.
+  * If all jobs pass for latest version, then only one section will be changed in recipe i.e. checking out version. Changes.txt should be updated saying 'Updated to new version' only. This is called Jenkins Automation where we use previous jenkins jobs for latest version. Such packages will belong 'Simple' with respect to Complexity.
+  * If fails, you can either try it in separate container or can do ssh to the slave node and start debugging.
+  * Once task is done for a distribution e.g. RHEL 7.1, you can update jenkins job on ecos0023 for RHEL 7.1 and then can try jenkins jobs for similar distributions like RHEL 7.2/7.3 by cloning the same job of ecos0023.
+  * Every currency owner MUST update their jobs on ecos0023 once they are done with their currency tasks. This job can then be updated to ecos0017 once the recipe is published on IBM table.
+  * One should make sure all the distributions are added in the recipe. Even if some are missing in previous recipe until there is some genuine reason for skipping that.
+  * Formatting should be well checked. 
+  * RTC tickets should be updated properly with proper estimates.
+  
