@@ -77,80 +77,82 @@ cp vendor/github.com/go-ole/go-ole/variant_amd64.go vendor/github.com/go-ole/go-
 
   * `$GOPATH/src/github.com/mitchellh/gox/go_test.go`:  
   
-```diff
-@@ -14,6 +14,7 @@ func TestGoVersion(t *testing.T) {
-        acceptable := []string{
-                "devel", "go1.0", "go1.1", "go1.2", "go1.3", "go1.4.2", "go1.5",
+	```diff
+	@@ -14,6 +14,7 @@ func TestGoVersion(t *testing.T) {
+  	      acceptable := []string{
+  	              "devel", "go1.0", "go1.1", "go1.2", "go1.3", "go1.4.2", "go1.5",
                 "go1.5.1",
-+               "go1.7",
-        }
-        found := false
-        for _, expected := range acceptable 
-```
+	+               "go1.7",
+   	     }
+    	    found := false
+    	    for _, expected := range acceptable 
+	```
  
   * `$GOPATH/src/github.com/mitchellh/gox/platform.go`:
   
-```diff
-@@ -42,6 +42,7 @@ var (
-                "arm64",
-                "ppc64",
-                "ppc64le",
-+               "s390x",
-        }
+	```diff
+	@@ -42,6 +42,7 @@ var (
+ 	               "arm64",
+  	              "ppc64",
+   	             "ppc64le",
+	+               "s390x",
+     	   }
+	
+      	  Platforms_1_0 = []Platform{
+	@@ -87,6 +88,10 @@ var (
+         	       {"linux", "ppc64", false},
+          	      {"linux", "ppc64le", false},
+       	 }...)
+	+
+	+       Platforms_1_7 = append(Platforms_1_5, []Platform{
+	+               {"linux", "s390x", false},
+	+       }...)
+ 	)
 
-        Platforms_1_0 = []Platform{
-@@ -87,6 +88,10 @@ var (
-                {"linux", "ppc64", false},
-                {"linux", "ppc64le", false},
-        }...)
-+
-+       Platforms_1_7 = append(Platforms_1_5, []Platform{
-+               {"linux", "s390x", false},
-+       }...)
- )
-
- // SupportedPlatforms returns the full list of supported platforms for
-@@ -102,8 +107,10 @@ func SupportedPlatforms(v string) []Platform {
-                return Platforms_1_4
-        } else if strings.HasPrefix(v, "go1.5") {
-                return Platforms_1_5
-+       } else if strings.HasPrefix(v, "go1.7") {
-+               return Platforms_1_7
-        }
-
-        // Assume latest
--       return Platforms_1_5
-+       return Platforms_1_7
- }
-```
+	 // SupportedPlatforms returns the full list of supported platforms for
+	@@ -102,8 +107,10 @@ func SupportedPlatforms(v string) []Platform {
+ 	               return Platforms_1_4
+	        } else if strings.HasPrefix(v, "go1.5") {
+	                return Platforms_1_5
+	+       } else if strings.HasPrefix(v, "go1.7") {
+	+               return Platforms_1_7
+	        }
+	
+        	// Assume latest
+	-       return Platforms_1_5
+	+       return Platforms_1_7
+	 }
+	```
 	
   * `$GOPATH/src/github.com/mitchellh/gox/platform_test.go`:
     
-```diff
-@@ -28,9 +28,14 @@ func TestSupportedPlatforms(t *testing.T) {
-                t.Fatalf("bad: %#v", ps)
-        }
+	```diff
+	@@ -28,9 +28,14 @@ func TestSupportedPlatforms(t *testing.T) {
+ 	               t.Fatalf("bad: %#v", ps)
+ 	       }
+	
+	+       ps = SupportedPlatforms("go1.7")
+	+       if !reflect.DeepEqual(ps, Platforms_1_7) {
+	+               t.Fatalf("bad: %#v", ps)
+	+       }
+	+
+	        // Unknown
+  	      ps = SupportedPlatforms("foo")
+	-       if !reflect.DeepEqual(ps, Platforms_1_4) {
+	+       if reflect.DeepEqual(ps, Platforms_1_4) {
+ 	               t.Fatalf("bad: %#v", ps)
+ 	       }
+ 	}
+	```
 
-+       ps = SupportedPlatforms("go1.7")
-+       if !reflect.DeepEqual(ps, Platforms_1_7) {
-+               t.Fatalf("bad: %#v", ps)
-+       }
-+
-        // Unknown
-        ps = SupportedPlatforms("foo")
--       if !reflect.DeepEqual(ps, Platforms_1_4) {
-+       if reflect.DeepEqual(ps, Platforms_1_4) {
-                t.Fatalf("bad: %#v", ps)
-        }
- }
-```
+_**Note**: A PR is already created which includes changes mentioned above. Those are expected to get removed in later versions of Consul._
 
 #### 5) Reinstall `gox` tool
 
-	```
+```
 	$GOPATH/src/github.com/mitchellh/
 	go install ./... 
-	```
+```
  
 #### 6) `$GOPATH/src/github.com/hashicorp/consul/vendor/github.com/go-ole/go-ole/variant_s390x.go` to avoid go-ole error during `make test`:
 	
@@ -162,7 +164,7 @@ cp vendor/github.com/go-ole/go-ole/variant_amd64.go vendor/github.com/go-ole/go-
  package ole
 ```
 
-_**Note**: The above file is merged to Consul master branch and expected to get removed in later versions of Consul._
+_**Note**: The above file is merged to Consul master branch so above step is expected to get removed in later versions of Consul._
 
 #### 7) Build consul
 
@@ -179,7 +181,7 @@ cd $GOPATH/src/github.com/hashicorp/consul/s390x/
 ./consul
 ```
 
-#### 8) Run test cases (Optional)
+#### 9) Run test cases (Optional)
 
 ```
 cd $GOPATH/src/github.com/hashicorp/consul/
