@@ -3,17 +3,15 @@
 The instructions provided below specify the steps to build Ceph 10.2.7 on IBM Z for RHEL 7.3 distribution.
 
 _**General Notes:**_  
-i) _When following the steps below please use a standard permission user unless otherwise specified._
+1. _When following the steps below please use a standard permission user unless otherwise specified._
 
-ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+2. _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Step 1: Install the Dependencies
 
   ```
   sudo yum install -y gcc git wget make tar which libtool Cython python-config python-devel  snappy-devel libblkid-devel libudev-devel expat-devel keyutils-libs-devel nss nss-devel fuse-devel.s390x fuse.s390x fuse-libs.s390x libaio-devel libatomic.s390x libatomic-static.s390x gcc-c++ python-setuptools zlib-devel boost boost-devel openldap-devel
-
 sudo /usr/bin/easy_install pip
-
 sudo pip install virtualenv  
 ```       
 
@@ -21,21 +19,20 @@ sudo pip install virtualenv
   1. **LevelDB**
 
    ```
+      cd /<source_root>/
       git clone https://github.com/google/leveldb 
       cd leveldb
       git checkout v1.20
       make
-      sudo cp out-shared/libleveldb.* /usr/lib/ 
-      sudo cp out-shared/libleveldb.* /usr/lib64/ 
+      sudo cp out-shared/libleveldb.* /usr/lib/ #Check TODO
+      sudo cp out-shared/libleveldb.* /usr/lib64/ #Check TODO
       sudo cp -r include/leveldb /usr/local/include/
    ```
-
-_Note: Check if those needs to be in /usr/lib and lib64 both. TODO_
 
   2. **GPerftools** 
 
    ```
-      cd /\<source_root>
+      cd /<source_root>/
       git clone https://github.com/gperftools/gperftools 
       cd gperftools/ 
       git checkout gperftools-2.6.1
@@ -48,7 +45,7 @@ _Note: Check if those needs to be in /usr/lib and lib64 both. TODO_
 
    ```
    sudo yum install -y readline-devel readline 
-   cd \</source_root> 
+   cd /<source_root>/ 
    wget https://www.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-4.12.0.tar.xz 
    tar -xvf xfsprogs-4.12.0.tar.xz && cd xfsprogs-4.12.0 
 
@@ -67,13 +64,24 @@ _Note: Check if those needs to be in /usr/lib and lib64 both. TODO_
   4. **libatomic_ops**
 
    ```
+   cd /<source_root>/
    git clone https://github.com/ivmai/libatomic_ops
    cd libatomic_ops/ && git checkout v7.4.6 
    ./autogen.sh && ./configure #check TODO
    make && sudo make install
    ```
 
-### Step 3: Modify following file to remove -march=native flag
+### Step 3: Get Ceph source code
+
+```
+git clone https://github.com/ceph/ceph
+cd ceph/
+git checkout v10.2.7
+git submodule update --init --recursive
+sudo ./install-deps.sh
+```
+
+### Step 4: Modify file `./src/rocksdb/build_tools/build_detect_platform` to remove `-march=native` flag
 
 ```diff
 @@ -359,7 +359,7 @@ if test "$USE_SSE"; then
@@ -85,21 +93,16 @@ elif test -z "$PORTABLE"; then
 fi
 ```
 
-### Step 4: Build and install Ceph
+### Step 5: Build and install Ceph
 
 ```
-git clone https://github.com/ceph/ceph
-cd ceph/
-git checkout v10.2.7
-git submodule update --init --recursive
-sudo ./install-deps.sh
 ./autogen.sh
 ./configure
 make
 sudo make install
 ```
 
-### Step 5: Link few missing python modules
+### Step 6: Link few missing python modules
 
 ```
 sudo ln -s /home/test/ceph/src/build/lib.linux-s390x-2.7/rados.so /usr/lib64/python2.7/site-packages/rados.so
@@ -109,13 +112,15 @@ sudo ln -s /usr/local/lib/python2.7/site-packages/ceph_argparse.py /usr/lib64/py
 sudo ln -s /usr/local/lib/python2.7/site-packages/ceph_daemon.py /usr/lib64/python2.7/site-packages/ceph_daemon.py
 ```
 
-### Step 6: Verify Ceph
+### Step 7: Verify Ceph
 
 ```
-ceph -v
+ceph --version
+ceph --help
 ```
 
-_**Note:** Above command should show installed Ceph version._
+_**Note:** `ceph --version` command should show installed Ceph version._
 
 ### References  
 http://ceph.com
+http://docs.ceph.com/docs/master/
