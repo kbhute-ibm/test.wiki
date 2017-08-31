@@ -29,7 +29,7 @@ sudo pip install virtualenv
       sudo cp -r include/leveldb /usr/local/include/
    ```
 
-  2. **GPerftools** 
+  2. **gperftools** 
 
    ```
       cd /<source_root>/
@@ -37,7 +37,7 @@ sudo pip install virtualenv
       cd gperftools/ 
       git checkout gperftools-2.6.1
       ./autogen.sh
-      ./configure #check if prefix n ldflags to be given
+      ./configure #check if prefix n ldflags to be given TODO
       make && sudo make install
    ```
  
