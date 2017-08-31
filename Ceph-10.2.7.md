@@ -1,11 +1,11 @@
 ### Building Ceph
 
-The instructions provided below specify the steps to build Ceph 10.2.7 on IBM Z for RHEL 7.3 distribution.
+The instructions provided below specify the steps to build Ceph 10.2.7 on IBM Z systems for RHEL 7.3 distribution.
 
 _**General Notes:**_  
-1. _When following the steps below please use a standard permission user unless otherwise specified._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 
-2. _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Step 1: Install the Dependencies
 
@@ -105,11 +105,11 @@ sudo make install
 ### Step 6: Link few missing python modules
 
 ```
-sudo ln -s /home/test/ceph/src/build/lib.linux-s390x-2.7/rados.so /usr/lib64/python2.7/site-packages/rados.so
+sudo ln -s /<source_root>/ceph/src/build/lib.linux-s390x-2.7/rados.so /usr/lib64/python2.7/site-packages/rados.so
 sudo ln -s /usr/local/lib/librados.so.2 /usr/lib64/librados.so.2
-sudo ln -s /home/test/ceph/src/build/lib.linux-s390x-2.7/rbd.so /usr/lib64/python2.7/site-packages/rbd.so #check TODO need it?
-sudo ln -s /usr/local/lib/python2.7/site-packages/ceph_argparse.py /usr/lib64/python2.7/site-packages/ceph_argparse.py
-sudo ln -s /usr/local/lib/python2.7/site-packages/ceph_daemon.py /usr/lib64/python2.7/site-packages/ceph_daemon.py
+sudo ln -s /<source_root>/ceph/src/build/lib.linux-s390x-2.7/rbd.so /usr/lib64/python2.7/site-packages/rbd.so #check TODO need it?
+sudo ln -s /<source_root>/ceph/src/pybind/ceph_argparse.py /usr/lib64/python2.7/site-packages/ceph_argparse.py
+sudo ln -s /<source_root>/ceph/src/pybind/ceph_daemon.py /usr/lib64/python2.7/site-packages/ceph_daemon.py
 ```
 
 ### Step 7: Verify Ceph
