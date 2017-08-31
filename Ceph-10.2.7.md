@@ -81,7 +81,7 @@ git submodule update --init --recursive
 sudo ./install-deps.sh
 ```
 
-### Step 4: Modify file `./src/rocksdb/build_tools/build_detect_platform` to remove `-march=native` flag
+Modify file `./src/rocksdb/build_tools/build_detect_platform` to remove `-march=native` flag
 
 ```diff
 @@ -359,7 +359,7 @@ if test "$USE_SSE"; then
@@ -93,7 +93,7 @@ elif test -z "$PORTABLE"; then
 fi
 ```
 
-### Step 5: Build and install Ceph
+### Step 4: Build and install Ceph
 
 ```
 ./autogen.sh
@@ -102,7 +102,7 @@ make
 sudo make install
 ```
 
-### Step 6: Link few missing python modules
+### Step 5: Link few missing python modules
 
 ```
 sudo ln -s /<source_root>/ceph/src/build/lib.linux-s390x-2.7/rados.so /usr/lib64/python2.7/site-packages/rados.so
@@ -112,7 +112,7 @@ sudo ln -s /<source_root>/ceph/src/pybind/ceph_argparse.py /usr/lib64/python2.7/
 sudo ln -s /<source_root>/ceph/src/pybind/ceph_daemon.py /usr/lib64/python2.7/site-packages/ceph_daemon.py
 ```
 
-### Step 7: Verify Ceph
+### Step 6: Verify Ceph
 
 ```
 ceph --version
