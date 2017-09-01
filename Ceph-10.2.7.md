@@ -72,6 +72,7 @@ sudo pip install virtualenv
 ### Step 3: Get Ceph source code
 
 ```
+cd /<source_root>/
 git clone https://github.com/ceph/ceph
 cd ceph/
 git checkout v10.2.7
@@ -79,7 +80,7 @@ git submodule update --init --recursive
 sudo ./install-deps.sh
 ```
 
-Modify file `./src/rocksdb/build_tools/build_detect_platform` to remove `-march=native` flag
+Modify file `/<source_root>/ceph/src/rocksdb/build_tools/build_detect_platform` to remove `-march=native` flag
 
 ```diff
 @@ -359,7 +359,7 @@ if test "$USE_SSE"; then
@@ -94,6 +95,7 @@ fi
 ### Step 4: Build and install Ceph
 
 ```
+cd /<source_root>/ceph
 ./autogen.sh
 ./configure LDFLAGS="-L/usr/lib -Wl,-rpath-link,/usr/lib" --prefix=/usr
 make
