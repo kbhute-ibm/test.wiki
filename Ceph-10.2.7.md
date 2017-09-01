@@ -16,7 +16,7 @@ sudo pip install virtualenv
 ```       
 
 ### Step 2: Build following dependencies from source
-  1. **LevelDB**
+  1. **leveldb**
 
    ```
       cd /<source_root>/
