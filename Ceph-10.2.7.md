@@ -24,8 +24,7 @@ sudo pip install virtualenv
       cd leveldb
       git checkout v1.20
       make
-      sudo cp out-shared/libleveldb.* /usr/lib/ #Check TODO
-      sudo cp out-shared/libleveldb.* /usr/lib64/ #Check TODO
+      sudo cp out-shared/libleveldb.* /usr/lib/
       sudo cp -r include/leveldb /usr/local/include/
    ```
 
@@ -37,7 +36,7 @@ sudo pip install virtualenv
       cd gperftools/ 
       git checkout gperftools-2.6.1
       ./autogen.sh
-      ./configure #check if prefix n ldflags to be given TODO
+      ./configure
       make && sudo make install
    ```
  
@@ -55,10 +54,8 @@ sudo pip install virtualenv
    rm -rfv /usr/lib/libhandle.a && rm -rfv /lib/libhandle.{a,la,so}
 
    sudo ln -sfv /xfsprogs-4.12.0/libhandle/.libs/libhandle.so.1 /usr/lib/libhandle.so
-   sudo ln -sfv /xfsprogs-4.12.0/libhandle/.libs/libhandle.so.1 /usr/lib64/libhandle.so #check TODO
    sudo ln -s /usr/lib64/libhandle.la /usr/lib/libhandle.la
    sudo sed -i "s@libdir='/lib@libdir='/usr/lib@" /usr/lib/libhandle.la
-   sudo sed -i "s@libdir='/lib@libdir='/usr/lib@" /usr/lib64/libhandle.la #check TODO
    ```
 
   4. **libatomic_ops**
@@ -67,8 +64,9 @@ sudo pip install virtualenv
    cd /<source_root>/
    git clone https://github.com/ivmai/libatomic_ops
    cd libatomic_ops/ && git checkout v7.4.6 
-   ./autogen.sh && ./configure #check TODO
+   ./autogen.sh && ./configure LDFLAGS="-L/usr/lib -Wl,-rpath-link,/usr" --prefix=/usr 
    make && sudo make install
+   export LD_LIBRARY_PATH=/usr/lib
    ```
 
 ### Step 3: Get Ceph source code
@@ -97,22 +95,12 @@ fi
 
 ```
 ./autogen.sh
-./configure
+./configure LDFLAGS="-L/usr/lib -Wl,-rpath-link,/usr/lib" --prefix=/usr
 make
 sudo make install
 ```
 
-### Step 5: Link few missing python modules
-
-```
-sudo ln -s /<source_root>/ceph/src/build/lib.linux-s390x-2.7/rados.so /usr/lib64/python2.7/site-packages/rados.so
-sudo ln -s /usr/local/lib/librados.so.2 /usr/lib64/librados.so.2
-sudo ln -s /<source_root>/ceph/src/build/lib.linux-s390x-2.7/rbd.so /usr/lib64/python2.7/site-packages/rbd.so #check TODO need it?
-sudo ln -s /<source_root>/ceph/src/pybind/ceph_argparse.py /usr/lib64/python2.7/site-packages/ceph_argparse.py
-sudo ln -s /<source_root>/ceph/src/pybind/ceph_daemon.py /usr/lib64/python2.7/site-packages/ceph_daemon.py
-```
-
-### Step 6: Verify Ceph
+### Step 5: Verify Ceph
 
 ```
 ceph --version
