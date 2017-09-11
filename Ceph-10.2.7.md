@@ -10,7 +10,7 @@ _**General Notes:**_
 ### Step 1: Install the Dependencies
 
   ```
-  sudo yum install -y gcc git wget make tar which libtool Cython python-config python-devel  snappy-devel libblkid-devel libudev-devel expat-devel keyutils-libs-devel nss nss-devel fuse-devel.s390x fuse.s390x fuse-libs.s390x libaio-devel libatomic.s390x libatomic-static.s390x gcc-c++ python-setuptools zlib-devel boost boost-devel openldap-devel
+  sudo yum install -y gcc git wget make tar which libtool Cython python-config python-devel  snappy-devel libblkid-devel libudev-devel expat-devel keyutils-libs-devel nss nss-devel fuse-devel.s390x fuse.s390x fuse-libs.s390x libaio-devel libatomic.s390x libatomic-static.s390x gcc-c++ python-setuptools zlib-devel boost boost-devel openldap-devel 
 sudo /usr/bin/easy_install pip
 sudo pip install virtualenv  
 ```       
@@ -43,7 +43,7 @@ sudo pip install virtualenv
   3. **xfsprogs**
 
    ```
-   sudo yum install -y readline-devel readline 
+   sudo yum install -y readline-devel readline gettext
    cd /<source_root>/ 
    wget https://www.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-4.12.0.tar.xz 
    tar -xvf xfsprogs-4.12.0.tar.xz && cd xfsprogs-4.12.0 
