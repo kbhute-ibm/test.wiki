@@ -116,8 +116,9 @@ _**Note:** While configuring --with-radosgw option is enabled to resolve a faili
 
 ```
 cd /<source_root>/ceph
-make check-TESTS
+make check
 ```
+_**Note:** Few test cases may fail from `src/test/cli` module which get resolved on manually running `src/test/run-cli-tests` command._
 
 ### Step 6: Verify Ceph
 
