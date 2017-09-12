@@ -10,13 +10,22 @@ _**General Notes:**_
 ### Step 1: Install the Dependencies
 
   ```
-  sudo yum install -y gcc git wget make tar which libtool Cython python-config python-devel  snappy-devel libblkid-devel libudev-devel expat-devel keyutils-libs-devel nss nss-devel fuse-devel.s390x fuse.s390x fuse-libs.s390x libaio-devel libatomic.s390x libatomic-static.s390x gcc-c++ python-setuptools zlib-devel boost boost-devel openldap-devel 
+  sudo yum install -y gcc git wget make tar which libtool Cython python-config python-devel  snappy-devel libblkid-devel libudev-devel expat-devel keyutils-libs-devel nss nss-devel fuse-devel.s390x fuse.s390x fuse-libs.s390x libaio-devel libatomic.s390x libatomic-static.s390x gcc-c++ python-setuptools zlib-devel boost boost-devel openldap-devel gettext curl curl-devel openssl openssl-devel 
 sudo /usr/bin/easy_install pip
 sudo pip install virtualenv  
 ```       
 
 ### Step 2: Build following dependencies from source
-  1. **leveldb**
+  1. **fcgi**  
+
+   ```
+      cd /<source_root>/
+      git clone https://github.com/LuaDist/fcgi
+      cd fcgi 
+      ./configure --prefix=/usr && make && sudo make install
+   ```
+
+  2. **leveldb**
 
    ```
       cd /<source_root>/
@@ -28,7 +37,7 @@ sudo pip install virtualenv
       sudo cp -r include/leveldb /usr/local/include/
    ```
 
-  2. **gperftools** 
+  3. **gperftools** 
 
    ```
       cd /<source_root>/
@@ -40,10 +49,10 @@ sudo pip install virtualenv
       make && sudo make install
    ```
  
-  3. **xfsprogs**
+  4. **xfsprogs**
 
    ```
-   sudo yum install -y readline-devel readline gettext
+   sudo yum install -y readline-devel readline
    cd /<source_root>/ 
    wget https://www.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-4.12.0.tar.xz 
    tar -xvf xfsprogs-4.12.0.tar.xz && cd xfsprogs-4.12.0 
@@ -58,7 +67,7 @@ sudo pip install virtualenv
    sudo sed -i "s@libdir='/lib@libdir='/usr/lib@" /usr/lib/libhandle.la
    ```
 
-  4. **libatomic_ops**
+  5. **libatomic_ops**
 
    ```
    cd /<source_root>/
@@ -97,12 +106,20 @@ fi
 ```
 cd /<source_root>/ceph
 ./autogen.sh
-./configure LDFLAGS="-L/usr/lib -Wl,-rpath-link,/usr/lib" --prefix=/usr
+./configure LDFLAGS="-L/usr/lib -Wl,-rpath-link,/usr/lib" --prefix=/usr --with-radosgw
 make
 sudo make install
 ```
+_**Note:** While configuring --with-radosgw option is enabled to resolve a failing test related to `radosgw-admin` from `cli-tests` module._
 
-### Step 5: Verify Ceph
+### Step 5: Testing(Optional)
+
+```
+cd /<source_root>/ceph
+make check-TESTS
+```
+
+### Step 6: Verify Ceph
 
 ```
 ceph --version
