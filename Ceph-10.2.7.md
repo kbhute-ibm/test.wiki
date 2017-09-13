@@ -91,7 +91,7 @@ git checkout v10.2.7
 git submodule update --init --recursive
 ```
 
-Modify `/<source_root>/ceph/install-deps.sh` to remove step to add fedora repositories
+Modify `/<source_root>/ceph/install-deps.sh` to remove step of adding fedora repositories
 
 ```diff
 @@ -60,12 +60,12 @@ case $ID in
