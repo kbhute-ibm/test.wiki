@@ -10,9 +10,7 @@ _**General Notes:**_
 ### Step 1: Install the Dependencies
 
   ```
-  sudo yum install -y gcc git wget make tar which libtool Cython python-config python-devel  snappy-devel libblkid-devel libudev-devel expat-devel keyutils-libs-devel nss nss-devel fuse-devel.s390x fuse.s390x fuse-libs.s390x libaio-devel libatomic.s390x libatomic-static.s390x gcc-c++ python-setuptools zlib-devel boost boost-devel openldap-devel gettext curl curl-devel openssl openssl-devel 
-sudo /usr/bin/easy_install pip
-sudo pip install virtualenv  
+  sudo yum install -y gcc git make
 ```       
 
 ### Step 2: Build following dependencies from source
@@ -28,6 +26,14 @@ sudo pip install virtualenv
   2. **leveldb**
 
    ```
+      sudo yum install -y wget make tar which libtool Cython python-config python-devel snappy-devel libblkid-devel libudev-devel \ 
+      expat-devel keyutils-libs-devel nss nss-devel fuse-devel.s390x fuse.s390x fuse-libs.s390x libaio-devel  \            
+      libatomic.s390x  libatomic-static.s390x gcc-c++ python-setuptools zlib-devel boost boost-devel openldap-devel \
+      gettext curl curl-devel openssl openssl-devel 
+
+      sudo /usr/bin/easy_install pip
+      sudo pip install virtualenv  
+
       cd /<source_root>/
       git clone https://github.com/google/leveldb 
       cd leveldb
@@ -52,30 +58,30 @@ sudo pip install virtualenv
   4. **xfsprogs**
 
    ```
-   sudo yum install -y readline-devel readline
-   cd /<source_root>/ 
-   wget https://www.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-4.12.0.tar.xz 
-   tar -xvf xfsprogs-4.12.0.tar.xz && cd xfsprogs-4.12.0 
+      sudo yum install -y readline-devel readline
+      cd /<source_root>/ 
+      wget https://www.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-4.12.0.tar.xz 
+      tar -xvf xfsprogs-4.12.0.tar.xz && cd xfsprogs-4.12.0 
 
-   make DEBUG=-DNDEBUG INSTALL_USER=root INSTALL_GROUP=root LOCAL_CONFIGURE_OPTIONS="--enable-readline"
-   sudo make PKG_DOC_DIR=/usr/share/doc/xfsprogs-4.12.0 install
-   sudo make PKG_DOC_DIR=/usr/share/doc/xfsprogs-4.12.0 install-dev 
-   rm -rfv /usr/lib/libhandle.a && rm -rfv /lib/libhandle.{a,la,so}
+      make DEBUG=-DNDEBUG INSTALL_USER=root INSTALL_GROUP=root LOCAL_CONFIGURE_OPTIONS="--enable-readline"
+      sudo make PKG_DOC_DIR=/usr/share/doc/xfsprogs-4.12.0 install
+      sudo make PKG_DOC_DIR=/usr/share/doc/xfsprogs-4.12.0 install-dev 
+      rm -rfv /usr/lib/libhandle.a && rm -rfv /lib/libhandle.{a,la,so}
 
-   sudo ln -sfv /xfsprogs-4.12.0/libhandle/.libs/libhandle.so.1 /usr/lib/libhandle.so
-   sudo ln -s /usr/lib64/libhandle.la /usr/lib/libhandle.la
-   sudo sed -i "s@libdir='/lib@libdir='/usr/lib@" /usr/lib/libhandle.la
+      sudo ln -sfv /xfsprogs-4.12.0/libhandle/.libs/libhandle.so.1 /usr/lib/libhandle.so
+      sudo ln -s /usr/lib64/libhandle.la /usr/lib/libhandle.la
+      sudo sed -i "s@libdir='/lib@libdir='/usr/lib@" /usr/lib/libhandle.la
    ```
 
   5. **libatomic_ops**
 
    ```
-   cd /<source_root>/
-   git clone https://github.com/ivmai/libatomic_ops
-   cd libatomic_ops/ && git checkout v7.4.6 
-   ./autogen.sh && ./configure LDFLAGS="-L/usr/lib -Wl,-rpath-link,/usr" --prefix=/usr 
-   make && sudo make install
-   export LD_LIBRARY_PATH=/usr/lib
+      cd /<source_root>/
+      git clone https://github.com/ivmai/libatomic_ops
+      cd libatomic_ops/ && git checkout v7.4.6 
+      ./autogen.sh && ./configure LDFLAGS="-L/usr/lib -Wl,-rpath-link,/usr" --prefix=/usr 
+      make && sudo make install
+      export LD_LIBRARY_PATH=/usr/lib
    ```
 
 ### Step 3: Get Ceph source code
