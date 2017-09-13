@@ -26,7 +26,7 @@ _**General Notes:**_
   2. **leveldb**
 
    ```
-      sudo yum install -y wget make tar which libtool Cython python-config python-devel snappy-devel libblkid-devel libudev-devel expat-devel keyutils-libs-devel nss nss-devel fuse-devel.s390x fuse.s390x fuse-libs.s390x libaio-devel libatomic.s390x  libatomic-static.s390x gcc-c++ python-setuptools zlib-devel boost boost-devel openldap-develgettext curl curl-devel openssl openssl-devel 
+      sudo yum install -y wget make tar which libtool Cython python-config python-devel snappy-devel libblkid-devel libudev-devel expat-devel keyutils-libs-devel nss nss-devel fuse-devel.s390x fuse.s390x fuse-libs.s390x libaio-devel libatomic.s390x  libatomic-static.s390x gcc-c++ python-setuptools zlib-devel boost boost-devel openldap-devel gettext curl curl-devel openssl openssl-devel 
 
       sudo /usr/bin/easy_install pip
       sudo pip install virtualenv  
