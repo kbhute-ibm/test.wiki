@@ -20,17 +20,21 @@ _**General Notes:**_
       cd /<source_root>/
       git clone https://github.com/LuaDist/fcgi
       cd fcgi 
+      git checkout 2.4.0
       ./configure --prefix=/usr && make && sudo make install
    ```
 
-  2. **leveldb**
-
+  2. **Additional dependencies**  
    ```
       sudo yum install -y wget make tar which libtool Cython python-config python-devel snappy-devel libblkid-devel libudev-devel expat-devel keyutils-libs-devel nss nss-devel fuse-devel.s390x fuse.s390x fuse-libs.s390x libaio-devel libatomic.s390x  libatomic-static.s390x gcc-c++ python-setuptools zlib-devel boost boost-devel openldap-devel gettext curl curl-devel openssl openssl-devel 
 
       sudo /usr/bin/easy_install pip
-      sudo pip install virtualenv  
+      sudo pip install virtualenv
+   ```
 
+  3. **leveldb**
+
+   ```
       cd /<source_root>/
       git clone https://github.com/google/leveldb 
       cd leveldb
@@ -40,7 +44,7 @@ _**General Notes:**_
       sudo cp -r include/leveldb /usr/local/include/
    ```
 
-  3. **gperftools** 
+  4. **gperftools** 
 
    ```
       cd /<source_root>/
@@ -52,7 +56,7 @@ _**General Notes:**_
       make && sudo make install
    ```
  
-  4. **xfsprogs**
+  5. **xfsprogs**
 
    ```
       sudo yum install -y readline-devel readline
@@ -63,14 +67,13 @@ _**General Notes:**_
       make DEBUG=-DNDEBUG INSTALL_USER=root INSTALL_GROUP=root LOCAL_CONFIGURE_OPTIONS="--enable-readline"
       sudo make PKG_DOC_DIR=/usr/share/doc/xfsprogs-4.12.0 install
       sudo make PKG_DOC_DIR=/usr/share/doc/xfsprogs-4.12.0 install-dev 
-      rm -rfv /usr/lib/libhandle.a && rm -rfv /lib/libhandle.{a,la,so}
 
       sudo ln -sfv /xfsprogs-4.12.0/libhandle/.libs/libhandle.so.1 /usr/lib/libhandle.so
       sudo ln -s /usr/lib64/libhandle.la /usr/lib/libhandle.la
       sudo sed -i "s@libdir='/lib@libdir='/usr/lib@" /usr/lib/libhandle.la
    ```
 
-  5. **libatomic_ops**
+  6. **libatomic_ops**
 
    ```
       cd /<source_root>/
