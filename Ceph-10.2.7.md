@@ -19,8 +19,7 @@ _**General Notes:**_
    ```
       cd /<source_root>/
       git clone https://github.com/LuaDist/fcgi
-      cd fcgi 
-      git checkout 2.4.0
+      cd fcgi
       ./configure --prefix=/usr && make && sudo make install
    ```
 
