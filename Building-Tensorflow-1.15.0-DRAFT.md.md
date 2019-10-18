@@ -180,7 +180,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   ```shell  
   cd /<source_root>/tensorflow
   bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_wheel
-  sudo pip install /tmp/tensorflow_wheel/tensorflow-1.15.0-cp37-cp37m-linux_s390x.whl
+  sudo pip3 install /tmp/tensorflow_wheel/tensorflow-1.15.0-cp*-linux_s390x.whl
   ```  
 
 ## Step 2: Verify TensorFlow (Optional)  
