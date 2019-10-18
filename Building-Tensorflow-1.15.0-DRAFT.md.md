@@ -110,21 +110,34 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 * Configure    
 
   ```shell
-  ./configure  
+  ./configure
   Extracting Bazel installation...
+  WARNING: An illegal reflective access operation has occurred
+  WARNING: Illegal reflective access by com.google.protobuf.UnsafeUtil (file:/home/test/.cache/bazel/_bazel_test/install/f1a37e7a1e28c219eae50cd370a96f50/_embedded_binaries/A-server.jar) to field java.nio.Buffer.address
+  WARNING: Please consider reporting this to the maintainers of com.google.protobuf.UnsafeUtil
+  WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+  WARNING: All illegal access operations will be denied in a future release
+  WARNING: --batch mode is deprecated. Please instead explicitly shut down your Bazel server using the command "bazel shutdown".
   You have bazel 0.26.1- (@non-git) installed.
   Please specify the location of python. [Default is /usr/bin/python]:
-
+  
+  
   Found possible Python library paths:
     /usr/lib/python3/dist-packages
     /usr/local/lib/python3.7/dist-packages
   Please input the desired Python library path to use.  Default is [/usr/lib/python3/dist-packages]
   
-  Do you wish to build TensorFlow with OpenCL SYCL support? [y/N]: N
+  Do you wish to build TensorFlow with XLA JIT support? [Y/n]: n
+  No XLA JIT support will be enabled for TensorFlow.
+  
+  Do you wish to build TensorFlow with OpenCL SYCL support? [y/N]: n
   No OpenCL SYCL support will be enabled for TensorFlow.
   
   Do you wish to build TensorFlow with ROCm support? [y/N]: N
   No ROCm support will be enabled for TensorFlow.
+  
+  Do you wish to build TensorFlow with CUDA support? [y/N]: N
+  No CUDA support will be enabled for TensorFlow.
   
   Do you wish to download a fresh release of clang? (Experimental) [y/N]: N
   Clang will not be downloaded.
