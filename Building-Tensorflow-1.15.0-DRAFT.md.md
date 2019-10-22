@@ -221,21 +221,6 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
  
   _**Note:**_       
 
-  * Below tests fail on Z which belong to `contrib` folder and are removed from `master`.
-    - //tensorflow/contrib/compiler:xla_test  
-    - //tensorflow/contrib/distributions:independent_test  
-    - //tensorflow/contrib/distributions:wishart_test  
-    - //tensorflow/contrib/layers:layers_test  
-    - //tensorflow/contrib/metrics:metric_ops_test
-
-  * Below tests fail on Z and investigation is in progress:
-    - //tensorflow/core/kernels/data:parallel_map_dataset_op_test
-    - //tensorflow/python/kernel_tests:decode_raw_op_test
-    - //tensorflow/python/kernel_tests:unicode_decode_op_test
-    - //tensorflow/python/kernel_tests:unicode_transcode_op_test
-    - //tensorflow/python:cluster_test
-    - //tensorflow/python:cost_analyzer_test
-
   *  Below patch can be applied to fix `//tensorflow/python/kernel_tests:concat_op_test`. The [PR](https://github.com/tensorflow/tensorflow/pull/33111) with the changes is already merged to master 
 
   ```diff
@@ -291,6 +276,21 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   void TestBasic() {
     Variant x;
   ```
+
+  * Below tests fail on Z which belong to `contrib` folder and are removed from `master`.
+    - //tensorflow/contrib/compiler:xla_test  
+    - //tensorflow/contrib/distributions:independent_test  
+    - //tensorflow/contrib/distributions:wishart_test  
+    - //tensorflow/contrib/layers:layers_test  
+    - //tensorflow/contrib/metrics:metric_ops_test
+
+  * Below tests fail on Z and investigation is in progress:
+    - //tensorflow/core/kernels/data:parallel_map_dataset_op_test
+    - //tensorflow/python/kernel_tests:decode_raw_op_test
+    - //tensorflow/python/kernel_tests:unicode_decode_op_test
+    - //tensorflow/python/kernel_tests:unicode_transcode_op_test
+    - //tensorflow/python:cluster_test
+    - //tensorflow/python:cost_analyzer_test
 
   * Below tests are observed also on Intel:
     - //tensorflow/python/compiler/xla:xla_test
