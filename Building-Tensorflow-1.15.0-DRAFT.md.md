@@ -221,12 +221,92 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
  
   _**Note:**_       
 
-TDB on test case failures
+  * Below tests fail on Z which belong to `contrib` folder and are removed from `master`.
+    - //tensorflow/contrib/compiler:xla_test  
+    - //tensorflow/contrib/distributions:independent_test  
+    - //tensorflow/contrib/distributions:wishart_test  
+    - //tensorflow/contrib/layers:layers_test  
+    - //tensorflow/contrib/metrics:metric_ops_test
+
+  * Below tests fail on Z and investigation is in progress:
+    - //tensorflow/core/kernels/data:parallel_map_dataset_op_test
+    - //tensorflow/python/kernel_tests:decode_raw_op_test
+    - //tensorflow/python/kernel_tests:unicode_decode_op_test
+    - //tensorflow/python/kernel_tests:unicode_transcode_op_test
+    - //tensorflow/python:cluster_test
+    - //tensorflow/python:cost_analyzer_test
+
+  *  Below patch can be applied to fix `//tensorflow/python/kernel_tests:concat_op_test`. The [PR](https://github.com/tensorflow/tensorflow/pull/33111) with the changes is already merged to master 
+
+  ```diff
+  --- a/tensorflow/core/framework/common_shape_fns.cc
+  +++ b/tensorflow/core/framework/common_shape_fns.cc
+  @@ -1569,7 +1569,12 @@ Status ConcatShapeHelper(InferenceContext* c, int start_value_index,
   
+     // Merge all the non-concat dims, and sum the concat dim to make an output
+     // shape.
+  -  const int32 concat_dim = concat_dim_t->scalar<int32>()();
+  +  int64 concat_dim;
+  +  if (concat_dim_t->dtype() == DT_INT32) {
+  +    concat_dim = static_cast<int64>(concat_dim_t->flat<int32>()(0));
+  +  } else {
+  +    concat_dim = concat_dim_t->flat<int64>()(0);
+  +  }
+  
+     // Minimum required number of dimensions.
+     const int min_rank = concat_dim < 0 ? -concat_dim : concat_dim + 1;
+  ```
+
+  *  Below patch can be applied to fix `//tensorflow/python:framework_meta_graph_test`. The [PR](https://github.com/tensorflow/tensorflow/pull/30285) with the changes is already merged to master: TBD + -
+
+  ```diff
+  @@ -14,9 +14,9 @@ limitations under the License.
+  ==============================================================================*/
+  
+  #include "tensorflow/core/framework/variant.h"
+  
+  #if defined(__x86_64__)
+  #include <xmmintrin.h>
+  
+  #endif
+  #include <vector>
+  
+  #include "tensorflow/core/framework/tensor.h"
+  @@ -240,7 +240,7 @@ TEST(VariantTest, Int) {
+    EXPECT_EQ(*x.get<int>(), 3);
+    EXPECT_EQ(x.TypeName(), "int");
+  }
+  
+  #if defined(__x86_64__)
+  struct MayCreateAlignmentDifficulties {
+    int a;
+    __m128 b;
+  @@ -269,7 +269,7 @@ TEST(VariantTest, NotAlignable) {
+    EXPECT_EQ(z_val->a, -1);
+    EXPECT_TRUE(M128AllEqual(z_val->b, v));
+  }
+  
+  #endif
+  template <bool BIG>
+  void TestBasic() {
+    Variant x;
+  ```
+
+  * Below tests are observed also on Intel:
+    - //tensorflow/python/compiler/xla:xla_test
+    - //tensorflow/python/debug:dist_session_debug_grpc_test
+    - //tensorflow/python/distribute:values_test
+    - //tensorflow/python/eager:backprop_test
+    - //tensorflow/python/eager:def_function_xla_jit_test
+    - //tensorflow/python/eager:def_function_xla_test_cpu
+    - //tensorflow/python/keras:callbacks_test
+    - //tensorflow/python/ops/parallel_for:xla_control_flow_ops_test
+    - //tensorflow/python/tpu:tpu_test
+    - //tensorflow/python/training/tracking:util_xla_test_cpu
+
+ 
 
 ## References:
    https://www.tensorflow.org/  
    https://github.com/tensorflow/tensorflow   
    http://bazel.io/  
-   
-
