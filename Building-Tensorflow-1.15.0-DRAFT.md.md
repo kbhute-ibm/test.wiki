@@ -293,7 +293,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
     - //tensorflow/python:cluster_test
     - //tensorflow/python:cost_analyzer_test
 
-  * Below tests are observed also on Intel:
+  * Below tests are observed also on Intel and can be ignored:
     - //tensorflow/python/compiler/xla:xla_test
     - //tensorflow/python/debug:dist_session_debug_grpc_test
     - //tensorflow/python/distribute:values_test
