@@ -222,60 +222,18 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
  
   _**Note:**_       
 
-  *  Below patch can be applied to fix `//tensorflow/python/kernel_tests:concat_op_test`. The [PR](https://github.com/tensorflow/tensorflow/pull/33111) with the changes is already merged to master 
+  *  Below patch can be applied to fix `//tensorflow/python/kernel_tests:concat_op_test`. The [PR](https://github.com/tensorflow/tensorflow/pull/33111) with the changes is already merged to master .
 
-  ```diff
-  --- a/tensorflow/core/framework/common_shape_fns.cc
-  +++ b/tensorflow/core/framework/common_shape_fns.cc
-  @@ -1569,7 +1569,12 @@ Status ConcatShapeHelper(InferenceContext* c, int start_value_index,
-  
-     // Merge all the non-concat dims, and sum the concat dim to make an output
-     // shape.
-  -  const int32 concat_dim = concat_dim_t->scalar<int32>()();
-  +  int64 concat_dim;
-  +  if (concat_dim_t->dtype() == DT_INT32) {
-  +    concat_dim = static_cast<int64>(concat_dim_t->flat<int32>()(0));
-  +  } else {
-  +    concat_dim = concat_dim_t->flat<int64>()(0);
-  +  }
-  
-     // Minimum required number of dimensions.
-     const int min_rank = concat_dim < 0 ? -concat_dim : concat_dim + 1;
-  ```
+    ```shell
+    wget https://patch-diff.githubusercontent.com/raw/tensorflow/tensorflow/pull/33111.patch
+    git apply 33111.patch
+    ```
 
-  *  Below patch can be applied to fix `//tensorflow/python:framework_meta_graph_test`. The [PR](https://github.com/tensorflow/tensorflow/pull/30285) with the changes is already merged to master: TBD + -
-
-  ```diff
-  @@ -14,9 +14,9 @@ limitations under the License.
-  ==============================================================================*/
+  *  Below patch can be applied to fix `//tensorflow/python:framework_meta_graph_test`. The [PR](https://github.com/tensorflow/tensorflow/pull/30285) with the changes is already merged to master:
   
-  #include "tensorflow/core/framework/variant.h"
-  
-  #if defined(__x86_64__)
-  #include <xmmintrin.h>
-  
-  #endif
-  #include <vector>
-  
-  #include "tensorflow/core/framework/tensor.h"
-  @@ -240,7 +240,7 @@ TEST(VariantTest, Int) {
-    EXPECT_EQ(*x.get<int>(), 3);
-    EXPECT_EQ(x.TypeName(), "int");
-  }
-  
-  #if defined(__x86_64__)
-  struct MayCreateAlignmentDifficulties {
-    int a;
-    __m128 b;
-  @@ -269,7 +269,7 @@ TEST(VariantTest, NotAlignable) {
-    EXPECT_EQ(z_val->a, -1);
-    EXPECT_TRUE(M128AllEqual(z_val->b, v));
-  }
-  
-  #endif
-  template <bool BIG>
-  void TestBasic() {
-    Variant x;
+  ```shell
+  wget https://github.com/tensorflow/tensorflow/commit/e117aae46d68e2ef464f48983d2b58115119b41b.patch
+  git apply e117aae46d68e2ef464f48983d2b58115119b41b.patch
   ```
 
   * Below tests fail on Z which belong to `contrib` folder and are removed from `master`.
