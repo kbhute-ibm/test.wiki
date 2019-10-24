@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   * Ubuntu (16.04)
   ```shell
   sudo apt-get update  
-  sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl maven openjdk-11-jdk python3-pip python3-virtualenv python3-numpy swig python3-dev libcurl3-dev python3-mock python3-scipy bzip2 libhdf5-dev patch git patch libssl-dev  
+  sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl maven python3-pip python3-virtualenv python3-numpy swig python3-dev libcurl3-dev python3-mock python3-scipy bzip2 libhdf5-dev patch git patch libssl-dev  
   sudo apt-get install --no-install-recommends python3-sklearn  
   sudo pip3 install future wheel backports.weakref portpicker futures==2.2.0 enum34 keras_preprocessing keras_applications h5py tensorflow_estimator
   
@@ -42,7 +42,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo ln -s /usr/bin/python3 /usr/bin/python
  ```
 
-
+  * For Ubuntu (16.04) download and install AdoptOpenJDK (OpenJDK11 with HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux)  
 
   * Ubuntu (18.04, 19.04)
  ```shell
