@@ -260,6 +260,13 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   git apply e117aae46d68e2ef464f48983d2b58115119b41b.patch
   ```
 
+  *  Below patch can be applied to fix `//tensorflow/parallel_map_dataset_op_test`. The [PR](https://github.com/tensorflow/tensorflow/pull/33596) with the changes is already merged to master:
+  
+  ```shell
+  wget https://github.com/tensorflow/tensorflow/commit/2b9889164a88aa4cf51bc341a6fb405da92b662d.patch
+  git apply 2b9889164a88aa4cf51bc341a6fb405da92b662d.patch
+  ```
+
   * Below tests fail on Z which belong to `contrib` folder and are removed from `master`.
     - //tensorflow/contrib/compiler:xla_test  
     - //tensorflow/contrib/distributions:independent_test  
