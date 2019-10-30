@@ -275,7 +275,6 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
     - //tensorflow/contrib/metrics:metric_ops_test
 
   * Below tests fail on Z and investigation is in progress:
-    - //tensorflow/core/kernels/data:parallel_map_dataset_op_test
     - //tensorflow/python/kernel_tests:decode_raw_op_test
     - //tensorflow/python/kernel_tests:unicode_decode_op_test
     - //tensorflow/python/kernel_tests:unicode_transcode_op_test
