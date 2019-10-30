@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Tensorflow version 1.15.0 on Linux on IBM Z for
 
-* Ubuntu (18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 ### _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
