@@ -95,11 +95,11 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
      @@ -127,7 +127,7 @@
         # Useful if your system chooses too small of a max heap for javac.
         # We intentionally rely on shell word splitting to allow multiple
-       # additional arguments to be passed to javac.
+        # additional arguments to be passed to javac.
      -  run "${JAVAC}"  -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
      +  run "${JAVAC}" -classpath "${classpath}" -sourcepath "${sourcepath}" \
-       -d "${output}/classes" -source "$JAVA_VERSION" -target "$JAVA_VERSION" \
-       -encoding UTF-8 ${BAZEL_JAVAC_OPTS} "@${paramfile}"
+            -d "${output}/classes" -source "$JAVA_VERSION" -target "$JAVA_VERSION" \
+            -encoding UTF-8 ${BAZEL_JAVAC_OPTS} "@${paramfile}"
      ``` 
 
   * Apply the patch file  
