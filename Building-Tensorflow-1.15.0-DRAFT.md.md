@@ -105,7 +105,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   * Apply the patch file  
      ```shell  
      cd /<source_root>/bazel/scripts/bootstrap/
-     patch compile.sh < patch_compile.diff 
+     patch --ignore-whitespace compile.sh < patch_compile.diff 
      ```  
 
   * Rebuild 
