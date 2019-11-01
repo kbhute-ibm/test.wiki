@@ -253,7 +253,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
     git apply 33111.patch
     ```
 
-  *  Below patch can be applied to fix `//tensorflow/python:framework_meta_graph_test`. The [PR](https://github.com/tensorflow/tensorflow/pull/30285) with the changes is already merged to master:
+  *  Below patch can be applied to fix `//tensorflow/python:framework_variant_test`. The [PR](https://github.com/tensorflow/tensorflow/pull/30285) with the changes is already merged to master:
   
   ```shell
   wget https://github.com/tensorflow/tensorflow/commit/e117aae46d68e2ef464f48983d2b58115119b41b.patch
