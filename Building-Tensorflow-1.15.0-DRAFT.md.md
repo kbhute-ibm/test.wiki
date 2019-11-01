@@ -89,18 +89,18 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   
   * Create a patch file `/<source_root>/bazel/scripts/bootstrap/patch_compile.diff` with the following contents:
   
-     ```diff
-     --- compile.sh  2019-10-31 08:30:02.552832864 -0400
-     +++ compile.sh.orig     2019-10-31 08:29:11.182852855 -0400
-     @@ -127,7 +127,7 @@
-        # Useful if your system chooses too small of a max heap for javac.
-        # We intentionally rely on shell word splitting to allow multiple
-        # additional arguments to be passed to javac.
-     -  run "${JAVAC}"  -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
-     +  run "${JAVAC}" -classpath "${classpath}" -sourcepath "${sourcepath}" \
-            -d "${output}/classes" -source "$JAVA_VERSION" -target "$JAVA_VERSION" \
-            -encoding UTF-8 ${BAZEL_JAVAC_OPTS} "@${paramfile}"
-     ``` 
+    ```diff
+    --- compile.sh.orig     2019-11-01 03:10:36.253437981 -0400
+    +++ compile.sh  2019-11-01 03:10:59.793427971 -0400
+    @@ -127,7 +127,7 @@
+   		# Useful if your system chooses too small of a max heap for javac.
+   		# We intentionally rely on shell word splitting to allow multiple
+   		# additional arguments to be passed to javac.
+	-  run "${JAVAC}" -classpath "${classpath}" -sourcepath "${sourcepath}" \
+	+  run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
+      	 -d "${output}/classes" -source "$JAVA_VERSION" -target "$JAVA_VERSION" \
+     	 -encoding UTF-8 ${BAZEL_JAVAC_OPTS} "@${paramfile}"
+    ``` 
 
   * Apply the patch file  
      ```shell  
