@@ -204,7 +204,7 @@ _**Note**: Make sure `python V` shows `3.x` version._
 
   ```shell
    $ cd /<source_root>/
-   $ python
+   $ /usr/bin/python3
     >>> import tensorflow as tf
     >>> tf.enable_eager_execution()
     >>> tf.add(1, 2).numpy()
