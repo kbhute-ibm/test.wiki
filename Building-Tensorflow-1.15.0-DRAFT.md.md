@@ -58,8 +58,8 @@ _**Note**: Make sure `python V` shows `3.x` version._
   * Install grpcio   
  ```shell  
   export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True
-  sudo -E pip3 install grpcio          # Ubuntu 18.04, 19.04
-  sudo -E pip3 install grpcio==1.24.3  # Ubuntu16.04
+  sudo -E pip3 install grpcio          # Ubuntu (18.04, 19.04)
+  sudo -E pip3 install grpcio==1.24.3  # Ubuntu 16.04
  ```  
   
 #### 1.3)  Build Bazel
@@ -98,18 +98,11 @@ _**Note**: Make sure `python V` shows `3.x` version._
      	 -encoding UTF-8 ${BAZEL_JAVAC_OPTS} "@${paramfile}"
     ``` 
 
-  * Apply the patch file  
+  * Apply the patch file and rebuild Bazel
      ```shell  
      cd /<source_root>/bazel/scripts/bootstrap/
      patch --ignore-whitespace compile.sh < patch_compile.diff 
      ```  
-
-  * Rebuild 
-     ```shell  
-     cd /<source_root>/bazel/
-     env EXTRA_BAZEL_ARGS="--host_javabase=@local_jdk//:jdk" bash ./compile.sh
-     export PATH=$PATH:/<source_root>/bazel/output/
-     ```   
 
 #### 1.4)  Build TensorFlow
 
