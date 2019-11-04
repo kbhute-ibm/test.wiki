@@ -239,7 +239,7 @@ _**Note**: Make sure `python -V` shows `3.x` version._
     - //tensorflow/python:cluster_test
     - //tensorflow/python:cost_analyzer_test
 
-  * Below tests are observed also on Intel and can be ignored:
+  * Below tests are observed also on Intel:
     - //tensorflow/python/compiler/xla:xla_test
     - //tensorflow/python/debug:dist_session_debug_grpc_test
     - //tensorflow/python/distribute:values_test
@@ -250,6 +250,13 @@ _**Note**: Make sure `python -V` shows `3.x` version._
     - //tensorflow/python/ops/parallel_for:xla_control_flow_ops_test
     - //tensorflow/python/tpu:tpu_test
     - //tensorflow/python/training/tracking:util_xla_test_cpu
+    - //tensorflow/contrib/optimizer_v2:optimizer_v2_test(for Ubuntu 16.04 only)
+    - //tensorflow/python/autograph/pyct/static_analysis:activity_py3_test(for Ubuntu 16.04 only)
+    - //tensorflow/python/distribute:distribute_lib_test(for Ubuntu 16.04 only)
+    - //tensorflow/python/keras/optimizer_v2:optimizer_v2_test(for Ubuntu 16.04 only)
+    - //tensorflow/python/keras:base_layer_test(for Ubuntu 16.04 only)
+    - //tensorflow/tools/api/tests:api_compatibility_test(for Ubuntu 16.04 and 18.04 only) TBD
+
 
  
 
