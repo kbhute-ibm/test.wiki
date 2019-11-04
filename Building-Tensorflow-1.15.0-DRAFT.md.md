@@ -53,7 +53,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   #Create symlink python from python3
   sudo ln -s /usr/bin/python3 /usr/bin/python
  ```
-_**Note**: Make sure `python V` shows `3.x` version._
+_**Note**: Make sure `python -V` shows `3.x` version._
  
   * Install grpcio   
  ```shell  
