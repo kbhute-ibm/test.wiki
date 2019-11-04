@@ -186,16 +186,11 @@ _**Note**: Make sure `python V` shows `3.x` version._
 
 * Build Tensorflow  
   
-  * Ubuntu 16.04
+  * Ubuntu (16.04, 18.04, 19.04)
   ```shell
-  bazel --host_jvm_args="-Xms5120m" --host_jvm_args="-Xmx5120m" build  --define=tensorflow_mkldnn_contraction_kernel=0 //tensorflow/tools/pip_package:build_pip_package
+  bazel --host_jvm_args="-Xms5120m" --host_jvm_args="-Xmx5120m" build --define=tensorflow_mkldnn_contraction_kernel=0 //tensorflow/tools/pip_package:build_pip_package
   ``` 
   
-  * Ubuntu 18.04, 19.04
-  ```shell
-  bazel --host_jvm_args="-Xms5120m" --host_jvm_args="-Xmx5120m" build  --define=tensorflow_mkldnn_contraction_kernel=0 --config=opt //tensorflow/tools/pip_package:build_pip_package
-  ``` 
-
 #### 1.5)  Build and install TensorFlow wheel
 
   ```shell  
