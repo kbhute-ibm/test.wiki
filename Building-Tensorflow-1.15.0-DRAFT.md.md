@@ -258,11 +258,11 @@ _**Note**: Make sure `python -V` shows `3.x` version._
     - //tensorflow/python/tpu:tpu_test
     - //tensorflow/python/training/tracking:util_xla_test_cpu
     - //tensorflow/go:test
+    - //tensorflow/tools/api/tests:api_compatibility_test(looks flaky)
     - //tensorflow/python/autograph/pyct/static_analysis:activity_py3_test(for Ubuntu 16.04 only)
     - //tensorflow/python/distribute:distribute_lib_test(for Ubuntu 16.04 only)
     - //tensorflow/python/keras/optimizer_v2:optimizer_v2_test(for Ubuntu 16.04 only)
     - //tensorflow/python/keras:base_layer_test(for Ubuntu 16.04 only)
-    - //tensorflow/tools/api/tests:api_compatibility_test(for Ubuntu 16.04 and 18.04 only) TBD
 
 ## References:
    https://www.tensorflow.org/  
