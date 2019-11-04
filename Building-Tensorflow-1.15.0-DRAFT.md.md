@@ -217,7 +217,7 @@ _**Note**: Make sure `python -V` shows `3.x` version._
   ```
   _**Note:**_ Skipping some test modules due to an issue related to boringssl : `#error Unknown target CPU` [#14039](https://github.com/tensorflow/tensorflow/issues/14039) as well as an issue related to java : `Building Java resource jar failed `[#19770](https://github.com/tensorflow/tensorflow/issues/19770).  
 
-  _**Note:**_ In case of test fails with `'_NamespacePath' object has no attribute 'sort'` error, upgrade setuptools with below command and rerun the test:
+  _**Note:**_ In case of test fails with `'_NamespacePath' object has no attribute 'sort'` error, upgrade `setuptools` dependency with below command and rerun the test:
 
   ```
   sudo pip3 install --upgrade setuptools
