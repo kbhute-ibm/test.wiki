@@ -10,8 +10,6 @@ The instructions provided below specify the steps to build Tensorflow version 1.
 
 
 ## Step 1: Building and Installing TensorFlow v1.15.0
-**TBD start ======================================**
-
 #### 1.1) Build using script
 
 If you want to build Tensorflow using manual steps, go to STEP 1.2.
@@ -19,13 +17,11 @@ If you want to build Tensorflow using manual steps, go to STEP 1.2.
 Use the following commands to build Tensorflow using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Tensorflow). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/1.12.0/build_tensorflow.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/1.15.0/build_tensorflow.sh
 
 # Build Tensorflow
 bash build_tensorflow.sh    [Provide -t option for executing build with tests]
 ```
-
-**TBD end ======================================**
 
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
  
@@ -57,7 +53,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   #Create symlink python from python3
   sudo ln -s /usr/bin/python3 /usr/bin/python
  ```
- 
+_**Note**: Make sure `python V` shows `3.x` version._
  
   * Install grpcio   
  ```shell  
@@ -232,9 +228,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test --define=tensorflow_mkldnn_contraction_kernel=0 --host_javabase="@local_jdk//:jdk" --test_tag_filters=-gpu,-benchmark-test -k   --test_timeout 300,450,1200,3600 --build_tests_only --test_output=errors -- //tensorflow/... -//tensorflow/compiler/... -//tensorflow/lite/... -//tensorflow/core/platform/cloud/... -//tensorflow/java/...
   ```
   _**Note:**_ Skipping some test modules due to an issue related to boringssl : `#error Unknown target CPU` [#14039](https://github.com/tensorflow/tensorflow/issues/14039) as well as an issue related to java : `Building Java resource jar failed `[#19770](https://github.com/tensorflow/tensorflow/issues/19770).
-   
-  _**Note:**_ TBD Skipping note for other modules
-  
+    
 * Run individual test 
   ```shell
   bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test --define=tensorflow_mkldnn_contraction_kernel=0 --host_javabase="@local_jdk//:jdk" //tensorflow/<module_name>:<testcase_name>
