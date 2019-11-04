@@ -234,9 +234,10 @@ _**Note**: Make sure `python -V` shows `3.x` version._
   * Below tests fail on Z which belong to `contrib` folder and are removed from `master`.
     - //tensorflow/contrib/compiler:xla_test  
     - //tensorflow/contrib/distributions:independent_test  
-    - //tensorflow/contrib/distributions:wishart_test  
+    - //tensorflow/contrib/distributions:wishart_test(for Ubuntu 19.04 only)
     - //tensorflow/contrib/layers:layers_test  
     - //tensorflow/contrib/metrics:metric_ops_test
+    - //tensorflow/contrib/optimizer_v2:optimizer_v2_test(for Ubuntu 16.04 only)
 
   * Below tests fail on Z and investigation is in progress:
     - //tensorflow/python/kernel_tests:decode_raw_op_test
@@ -249,24 +250,21 @@ _**Note**: Make sure `python -V` shows `3.x` version._
     - //tensorflow/python/compiler/xla:xla_test
     - //tensorflow/python/debug:dist_session_debug_grpc_test
     - //tensorflow/python/distribute:values_test
-    - //tensorflow/python/eager:backprop_test
+    - //tensorflow/python/eager:backprop_test(for Ub 19.04 only)
     - //tensorflow/python/eager:def_function_xla_jit_test
     - //tensorflow/python/eager:def_function_xla_test_cpu
     - //tensorflow/python/keras:callbacks_test
     - //tensorflow/python/ops/parallel_for:xla_control_flow_ops_test
     - //tensorflow/python/tpu:tpu_test
     - //tensorflow/python/training/tracking:util_xla_test_cpu
-    - //tensorflow/contrib/optimizer_v2:optimizer_v2_test(for Ubuntu 16.04 only)
+    - //tensorflow/go:test
     - //tensorflow/python/autograph/pyct/static_analysis:activity_py3_test(for Ubuntu 16.04 only)
     - //tensorflow/python/distribute:distribute_lib_test(for Ubuntu 16.04 only)
     - //tensorflow/python/keras/optimizer_v2:optimizer_v2_test(for Ubuntu 16.04 only)
     - //tensorflow/python/keras:base_layer_test(for Ubuntu 16.04 only)
     - //tensorflow/tools/api/tests:api_compatibility_test(for Ubuntu 16.04 and 18.04 only) TBD
 
-
- 
-
 ## References:
    https://www.tensorflow.org/  
    https://github.com/tensorflow/tensorflow   
-   http://bazel.io/  
+   http://bazel.io/
