@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Falco version 0.18.0 on Linux on IBM Z for following distributions:
 
-*    Ubuntu (16.04, 18.04, 19.04)
+*    Ubuntu (16.04, 18.04, 19.10)
 *    RHEL (7.5, 7.6, 7.7, 8.0)
 
 _**General Notes:**_
@@ -15,15 +15,15 @@ _**General Notes:**_
   export SOURCE_ROOT=/<source_root>/
   ```
 
-  * Ubuntu (16.04, 18.04, 19.04)
+  * Ubuntu (16.04, 18.04, 19.10)
     ```sh
-    apt-get update
-    apt-get install -y autoconf automake build-essential cmake curl elfutils git libelf-dev libssl-dev libtool linux-headers-$(uname -r) lua5.1 lua5.1-dev patch pkg-config rpm sudo wget
+    sudo apt-get update
+    sudo apt-get install -y autoconf automake build-essential cmake curl elfutils git libelf-dev libssl-dev libtool linux-headers-$(uname -r) lua5.1 lua5.1-dev patch pkg-config rpm sudo wget
     ```
 
   * RHEL (7.5, 7.6, 7.7, 8.0)
     ```sh
-    yum install -y autoconf automake c-ares curl elfutils-libelf elfutils-libelf-devel gcc gcc-c++ git glibc glibc-devel libcurl-devel libstdc++ libstdc++-devel libtool libyaml-devel make patch pkgconfig readline-devel rpm-build sudo vim wget zlib-devel kernel-`uname -r` kernel-devel-`uname -r` kernel-headers-`uname -r`
+    sudo yum install -y autoconf automake c-ares curl elfutils-libelf elfutils-libelf-devel gcc gcc-c++ git glibc glibc-devel libcurl-devel libstdc++ libstdc++-devel libtool libyaml make patch pkgconfig readline-devel rpm-build sudo vim wget zlib-devel kernel-`uname -r` kernel-devel-`uname -r` kernel-headers-`uname -r`
     ```
 
   * Install cmake v3.7.2 (Only for RHEL)
@@ -35,7 +35,7 @@ _**General Notes:**_
     ./configure --prefix=/usr/
     ./bootstrap --system-curl --parallel=16
     make -j16
-    make install
+    sudo make install
     export PATH=/usr/local/bin:$PATH
     cmake --version
     ```
@@ -206,20 +206,20 @@ cd $SOURCE_ROOT/falco/build/release
 cmake -DFALCO_VERSION=0.18.0 -DCMAKE_VERBOSE_MAKEFILE=On ../../
 make
 make package
-make install
+sudo make install
 ```
 
 #### 3.5) Insert kernel module
     
 * Unload any existing module using
     ```sh
-    rmmod falco_probe
+    sudo rmmod falco_probe
     ```
 
 * Insert locally built version
     ```sh
     cd $SOURCE_ROOT/falco/build/release 
-    insmod driver/falco-probe.ko
+    sudo insmod driver/falco-probe.ko
     ```
 
 ## Step 4: Testing (optional)
@@ -234,7 +234,7 @@ make tests
 * Start falco process
     
     ```sh
-    falco
+    sudo falco
     ```
     _**Note:** Run `falco --help` to see available options to run falco. By default, falco logs events to standard error._
 
@@ -243,7 +243,7 @@ make tests
     ```sh
     cd $SOURCE_ROOT/falco/docker/event-generator
     g++ --std=c++0x event_generator.cpp -o event_generator
-    ./event_generator -o -a write_binary_dir
+    sudo ./event_generator -o -a write_binary_dir
     ```
     _**Note:** Use `./event_generator --help` to see all available options._
 
