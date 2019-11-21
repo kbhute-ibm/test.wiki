@@ -104,74 +104,67 @@ cd falco
 git checkout 0.18.0
 ```
 
-#### 3.2) Create file `falco.patch` with following content  ( Accurate patch is at location /mnt/data/pk/syslua/falco-luajit)
+#### 3.2) Create file `lauxlib.h.patch` with following contents:
+```diff
+diff --git a/src/lauxlib.h b/src/lauxlib.h
+index a44f027..185a31d 100644
+--- a/src/lauxlib.h
++++ b/src/lauxlib.h
+@@ -7,7 +7,8 @@
+
+ #ifndef lauxlib_h
+ #define lauxlib_h
+-
++#define luaL_reg luaL_Reg
++#define luaL_getn lua_objlen
+
+ #include <stddef.h>
+ #include <stdio.h>
+```
+
+#### 3.3) Create file `falco.patch` with following contents:
 ```diff
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index c297215..0864fe0 100644
+index c297215..28362d9 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -43,7 +43,7 @@ else()
-        set(CMAKE_BUILD_TYPE "release")
-        set(KBUILD_FLAGS "${DRAIOS_FEATURE_FLAGS}")
+@@ -359,8 +359,8 @@ else()
+ 	set(LUAJIT_INCLUDE "${LUAJIT_SRC}")
+ 	set(LUAJIT_LIB "${LUAJIT_SRC}/libluajit.a")
+ 	ExternalProject_Add(luajit
+-		URL "https://s3.amazonaws.com/download.draios.com/dependencies/LuaJIT-2.0.3.tar.gz"
+-		URL_MD5 "f14e9104be513913810cd59c8c658dc0"
++		URL "https://github.com/linux-on-ibm-z/LuaJIT/archive/v2.1.zip"
++		PATCH_COMMAND patch -l "${PROJECT_BINARY_DIR}/luajit-prefix/src/luajit/src/lauxlib.h" $ENV{SOURCE_ROOT}/falco/lauxlib.h.patch
+ 		CONFIGURE_COMMAND ""
+ 		BUILD_COMMAND ${CMD_MAKE}
+ 		BUILD_IN_SOURCE 1
+@@ -571,6 +571,7 @@ else()
+ 		URL "https://github.com/google/protobuf/releases/download/v3.5.0/protobuf-cpp-3.5.0.tar.gz"
+ 		URL_MD5 "e4ba8284a407712168593e79e6555eb2"
+ 		# TODO what if using system zlib?
++		PATCH_COMMAND cp $ENV{SOURCE_ROOT}/protobuf-3.5.0.patch . && patch -p0 -i protobuf-3.5.0.patch
+ 		CONFIGURE_COMMAND /usr/bin/env CPPFLAGS=-I${ZLIB_INCLUDE} LDFLAGS=-L${ZLIB_SRC} ./configure --with-zlib --prefix=${PROTOBUF_SRC}/target
+ 		BUILD_COMMAND ${CMD_MAKE}
+ 		BUILD_IN_SOURCE 1
+@@ -614,7 +615,7 @@ else()
+ 		BUILD_BYPRODUCTS ${GRPC_LIB} ${GRPCPP_LIB}
+ 		# TODO s390x support
+ 		# TODO what if using system zlib
+-		PATCH_COMMAND rm -rf third_party/zlib && ln -s ${ZLIB_SRC} third_party/zlib && curl -L https://download.sysdig.com/dependencies/grpc-1.1.4-Makefile.patch | patch
++		PATCH_COMMAND rm -rf third_party/zlib && ln -s ${ZLIB_SRC} third_party/zlib && curl -L https://download.sysdig.com/dependencies/grpc-1.8.1-Makefile.patch | patch
+ 		INSTALL_COMMAND "")
  endif()
--
-+#set(SOURCE_ROOT $ENV{SOURCE_ROOT})
- set(CMAKE_COMMON_FLAGS "-Wall -ggdb ${DRAIOS_FEATURE_FLAGS}")
-
- if(BUILD_WARNINGS_AS_ERRORS)
-@@ -53,7 +53,7 @@ endif()
-
- set(CMAKE_C_FLAGS "${CMAKE_COMMON_FLAGS}")
- set(CMAKE_CXX_FLAGS "--std=c++0x ${CMAKE_COMMON_FLAGS}")
--
-+#set(SOURCE_ROOT "${SOURCE_ROOT}")
- set(CMAKE_C_FLAGS_DEBUG "${DRAIOS_DEBUG_FLAGS}")
- set(CMAKE_CXX_FLAGS_DEBUG "${DRAIOS_DEBUG_FLAGS}")
-
-@@ -359,8 +359,7 @@ else()
-        set(LUAJIT_INCLUDE "${LUAJIT_SRC}")
-        set(LUAJIT_LIB "${LUAJIT_SRC}/libluajit.a")
-        ExternalProject_Add(luajit
--               URL "https://s3.amazonaws.com/download.draios.com/dependencies/LuaJIT-2.0.3.tar.gz"
--               URL_MD5 "f14e9104be513913810cd59c8c658dc0"
-+               URL "https://github.com/linux-on-ibm-z/LuaJIT/archive/v2.1.zip"
-                CONFIGURE_COMMAND ""
-                BUILD_COMMAND ${CMD_MAKE}
-                BUILD_IN_SOURCE 1
-@@ -571,6 +570,7 @@ else()
-                URL "https://github.com/google/protobuf/releases/download/v3.5.0/protobuf-cpp-3.5.0.tar.gz"
-                URL_MD5 "e4ba8284a407712168593e79e6555eb2"
-                # TODO what if using system zlib?
-+               PATCH_COMMAND cp $ENV{SOURCE_ROOT}/protobuf-3.5.0.patch . && patch -p0 -i protobuf-3.5.0.patch
-                CONFIGURE_COMMAND /usr/bin/env CPPFLAGS=-I${ZLIB_INCLUDE} LDFLAGS=-L${ZLIB_SRC} ./configure --with-zlib --prefix=${PROTOBUF_SRC}/target
-                BUILD_COMMAND ${CMD_MAKE}
-                BUILD_IN_SOURCE 1
-@@ -609,12 +609,12 @@ else()
-                URL_MD5 "2fc42c182a0ed1b48ad77397f76bb3bc"
-                CONFIGURE_COMMAND ""
-                # TODO what if using system openssl, protobuf or cares?
--               BUILD_COMMAND sh -c "CFLAGS=-Wno-implicit-fallthrough CXXFLAGS=\"-Wno-ignored-qualifiers -Wno-stringop-truncation\" HAS_SYSTEM_ZLIB=false LDFLAGS=-static PATH=${PROTOC_DIR}:$ENV{PATH} PKG_CONFIG_PATH=${OPENSSL_BUNDLE_DIR}:${PROTOBUF_SRC}:${CARES_SRC} make grpc_cpp_plugin static_cxx static_c"
-+               BUILD_COMMAND sh -c "CFLAGS=-Wno-implicit-fallthrough CXXFLAGS=\"-Wno-ignored-qualifiers -Wno-stringop-truncation\" HAS_SYSTEM_ZLIB=false LDFLAGS=\"-L/usr/lib64,-static\" PATH=${PROTOC_DIR}:$ENV{PATH} PKG_CONFIG_PATH=${OPENSSL_BUNDLE_DIR}:${PROTOBUF_SRC}:${CARES_SRC} make grpc_cpp_plugin static_cxx static_c"
-                BUILD_IN_SOURCE 1
-                BUILD_BYPRODUCTS ${GRPC_LIB} ${GRPCPP_LIB}
-                # TODO s390x support
-                # TODO what if using system zlib
--               PATCH_COMMAND rm -rf third_party/zlib && ln -s ${ZLIB_SRC} third_party/zlib && curl -L https://download.sysdig.com/dependencies/grpc-1.1.4-Makefile.patch | patch
-+               PATCH_COMMAND rm -rf third_party/zlib && ln -s ${ZLIB_SRC} third_party/zlib && curl -L https://download.sysdig.com/dependencies/grpc-1.8.1-Makefile.patch | patch
-                INSTALL_COMMAND "")
- endif()
-
-@@ -656,7 +656,7 @@ set(CPACK_PACKAGE_RELOCATABLE "OFF")
+ 
+@@ -656,7 +657,7 @@ set(CPACK_PACKAGE_RELOCATABLE "OFF")
  set(CPACK_GENERATOR DEB RPM TGZ)
-
+ 
  set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
 -set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "amd64")
 +set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE "s390x")
  set(CPACK_DEBIAN_PACKAGE_HOMEPAGE "https://www.falco.org")
  set(CPACK_DEBIAN_PACKAGE_DEPENDS "dkms (>= 2.1.0.0)")
  set(CPACK_DEBIAN_PACKAGE_CONTROL_EXTRA "${CMAKE_BINARY_DIR}/scripts/debian/postinst;${CMAKE_BINARY_DIR}/scripts/debian/prerm;${PROJECT_SOURCE_DIR}/scripts/debian/postrm;${PROJECT_SOURCE_DIR}/cpack/debian/conffiles")
-
-
 ```
 
   * Apply the patch
@@ -179,7 +172,7 @@ index c297215..0864fe0 100644
     git apply falco.patch
     ```
 
-#### 3.3) Create file `CMakeLists.txt.patch` with following content (Only for RHEL)
+#### 3.4) Create file `CMakeLists.txt.patch` with following content (Only for RHEL)
 ```diff
 --- CMakeLists.txt.orig	2019-11-06 07:05:58.297572499 +0000
 +++ CMakeLists.txt	2019-11-06 07:08:16.052437258 +0000
@@ -199,7 +192,7 @@ index c297215..0864fe0 100644
     patch -l CMakeLists.txt CMakeLists.txt.patch
     ```
 
-#### 3.4) Build Falco
+#### 3.5) Build Falco
 ```sh
 mkdir -p $SOURCE_ROOT/falco/build/release 
 cd $SOURCE_ROOT/falco/build/release 
@@ -209,7 +202,7 @@ make package
 sudo make install
 ```
 
-#### 3.5) Insert kernel module
+#### 3.6) Insert kernel module
     
 * Unload any existing module using
     ```sh
